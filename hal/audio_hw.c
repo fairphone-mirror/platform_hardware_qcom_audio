@@ -1108,7 +1108,25 @@ int select_devices(struct audio_device *adev,
                         out_device = adev->primary_output->devices;
                     }
                 }
-                in_snd_device = platform_get_input_snd_device(adev->platform, out_device);
+
+                /*
+                 * Select a specific device microphone if we are in test mode.
+                 */
+                switch (mFpTestMicSource) {
+                    case FP_TEST_PRIMARY_MIC:
+                        ALOGD("FP test selected primary mic.");
+                        in_snd_device = SND_DEVICE_IN_HANDSET_MIC;
+                        break;
+                    case FP_TEST_SECONDARY_MIC:
+                        ALOGD("FP test selected secondary mic.");
+                        in_snd_device = SND_DEVICE_IN_SPEAKER_MIC;
+                        break;
+                    case FP_TEST_DEFAULT_MIC:
+                    default:
+                        ALOGV("FP test disabled");
+                        in_snd_device = platform_get_input_snd_device(adev->platform, out_device);
+                        break;
+                }
             }
         }
     }
@@ -3238,6 +3256,21 @@ static int adev_set_parameters(struct audio_hw_device *dev, const char *kvpairs)
     ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_BT_SCO_WB, value, sizeof(value));
     if (ret >= 0) {
         adev->bt_wb_speech_enabled = !strcmp(value, AUDIO_PARAMETER_VALUE_ON);
+    }
+
+    /* Microphone selection in test mode */
+    ret = str_parms_get_str(parms, FP_TEST_KEY, value, sizeof(value));
+    if (ret >= 0) {
+        if (strncmp(FP_TEST_KEY_PRIMARY, value, sizeof(value)) == 0) {
+            ALOGD("FP test requests primary mic.");
+            mFpTestMicSource = FP_TEST_PRIMARY_MIC;
+        } else if (strncmp(FP_TEST_KEY_SECONDARY, value, sizeof(value)) == 0) {
+            ALOGD("FP test requests secondary mic.");
+            mFpTestMicSource = FP_TEST_SECONDARY_MIC;
+        } else {
+            ALOGD("FP test requests to be disabled");
+            mFpTestMicSource = FP_TEST_DEFAULT_MIC;
+        }
     }
 
     audio_extn_hfp_set_parameters(adev, parms);
