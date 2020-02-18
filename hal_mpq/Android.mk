@@ -42,10 +42,9 @@ LOCAL_C_INCLUDES := \
 	external/tinycompress/include \
 	$(call include-path-for, audio-route) \
 	$(call include-path-for, audio-effects) \
+	$(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include \
 	$(LOCAL_PATH)/$(AUDIO_PLATFORM)
 
-
-LOCAL_HEADER_LIBRARIES := generated_kernel_headers
 
 LOCAL_MODULE := audio.primary.$(TARGET_BOARD_PLATFORM)
 

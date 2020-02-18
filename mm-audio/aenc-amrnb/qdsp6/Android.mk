@@ -25,6 +25,7 @@ include $(CLEAR_VARS)
 
 libOmxAmrEnc-inc       := $(LOCAL_PATH)/inc
 libOmxAmrEnc-inc       += $(TARGET_OUT_HEADERS)/mm-core/omxcore
+libOmxAmrEnc-inc       += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
 
 LOCAL_MODULE            := libOmxAmrEnc
 LOCAL_MODULE_TAGS       := optional
@@ -37,8 +38,6 @@ LOCAL_SHARED_LIBRARIES  := libutils liblog
 
 LOCAL_SRC_FILES         := src/aenc_svr.c
 LOCAL_SRC_FILES         += src/omx_amr_aenc.cpp
-
-LOCAL_HEADER_LIBRARIES  := generated_kernel_headers
 
 include $(BUILD_SHARED_LIBRARY)
 

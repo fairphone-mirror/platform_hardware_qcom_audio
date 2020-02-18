@@ -14,8 +14,6 @@ LOCAL_SHARED_LIBRARIES := \
 	libbinder \
 	libmedia
 
-LOCAL_HEADER_LIBRARIES := generated_kernel_headers
-
 LOCAL_MODULE:= audiod
 
 include $(BUILD_EXECUTABLE)
