@@ -476,6 +476,9 @@ enum st_event_type {
 };
 typedef enum st_event_type st_event_type_t;
 
+bool audio_extn_get_force_use_specific_mic_status(void);
+int  audio_extn_get_force_use_specific_mic(void);
+void audio_extn_disable_force_use_specific_mic(void);
 int audio_extn_sound_trigger_init(struct audio_device *adev);
 void audio_extn_sound_trigger_deinit(struct audio_device *adev);
 void audio_extn_sound_trigger_update_device_status(snd_device_t snd_device,
