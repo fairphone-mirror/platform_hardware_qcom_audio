@@ -2782,6 +2782,12 @@ int select_devices(struct audio_device *adev, audio_usecase_t uc_id)
                 if (usecase->stream.out == voip_out && voip_in != NULL)
                     select_devices(adev, voip_in->usecase);
             }
+            if(audio_extn_get_force_use_specific_mic_status()){
+                platform_get_input_snd_device(adev->platform,
+                                                          NULL,
+                                                          &usecase->stream.out->device_list,
+                                                          usecase->type);
+            }
         } else if (usecase->type == PCM_CAPTURE) {
             if (usecase->stream.in == NULL) {
                 ALOGE("%s: stream.in is NULL", __func__);

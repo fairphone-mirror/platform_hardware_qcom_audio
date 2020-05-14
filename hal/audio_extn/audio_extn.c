@@ -199,6 +199,9 @@ static bool audio_extn_maxx_audio_enabled = false;
 static bool audio_extn_audiozoom_enabled = false;
 static bool audio_extn_hifi_filter_enabled = false;
 
+static int ForceUseSpecificMic = 0;
+static bool UseSpecificMic_Enabled = false;
+
 #define AUDIO_PARAMETER_KEY_AANC_NOISE_LEVEL "aanc_noise_level"
 #define AUDIO_PARAMETER_KEY_ANC        "anc_enabled"
 #define AUDIO_PARAMETER_KEY_WFD        "wfd_channel_cap"
@@ -3027,6 +3030,50 @@ size_t audio_extn_compr_cap_read(struct stream_in *in,
     return ret_val;
 }
 
+int audio_extn_get_force_use_specific_mic()
+{
+    ALOGD("%s:[Mic-test] ForceUseSpecificMic(%d)", __func__, ForceUseSpecificMic);
+    return ForceUseSpecificMic;
+}
+bool audio_extn_get_force_use_specific_mic_status()
+{
+    ALOGD("%s:[Mic-test] seSpecificMic_Enabled(%d)", __func__, UseSpecificMic_Enabled);
+    return UseSpecificMic_Enabled;
+}
+void audio_extn_disable_force_use_specific_mic()
+{
+    ForceUseSpecificMic = 0;
+    UseSpecificMic_Enabled = false;
+    ALOGD("%s:[Mic-test] diable force_use_specific_mic", __func__);
+}
+void audio_extn_mic_test_parameters(struct audio_device *adev,
+                               struct str_parms *parms)
+{
+    char value[32]={0};
+    int ret;
+    struct listnode *node;
+    struct audio_usecase *usecase;
+    ret = str_parms_get_str(parms, "ForceUseSpecificMic", value,
+                            sizeof(value));
+    if (ret >= 0) {
+        if (strcmp(value, "1") == 0)
+            ForceUseSpecificMic = 1;
+        else if(strcmp(value, "2") == 0)
+            ForceUseSpecificMic = 2;
+        else
+            UseSpecificMic_Enabled = false;
+        if(ForceUseSpecificMic != 0){
+            UseSpecificMic_Enabled =true;
+            list_for_each(node, &adev->usecase_list) {
+                usecase = node_to_item(node, struct audio_usecase, list);
+                        select_devices(adev, usecase->id);
+                ALOGD("%s:[Mic-test] switching device, usecase->type(%d) ForceUseSpecificMic(%d) Enabled(%d)",
+                        __func__,usecase->type ,ForceUseSpecificMic,UseSpecificMic_Enabled);
+                break;
+            }
+        }
+    }
+}
 
 void audio_extn_init(struct audio_device *adev)
 {
@@ -6368,6 +6415,7 @@ void audio_extn_set_parameters(struct audio_device *adev,
    audio_extn_source_track_set_parameters(adev, parms);
    audio_extn_fbsp_set_parameters(parms);
    audio_extn_keep_alive_set_parameters(adev, parms);
+   audio_extn_mic_test_parameters(adev,parms);
    audio_extn_passthru_set_parameters(adev, parms);
    audio_extn_ext_disp_set_parameters(adev, parms);
    audio_extn_qaf_set_parameters(adev, parms);
