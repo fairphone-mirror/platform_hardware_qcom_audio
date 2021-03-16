@@ -548,6 +548,10 @@ static void update_hardware_info_kona(
                  sizeof("lito-lagoon-n10-snd-card"))) {
         strlcpy(hw_info->name, "lito", sizeof(hw_info->name));
         hw_info->is_stereo_spkr = false;
+    } else if (!strncmp(snd_card_name, "lito-lagoon-fp4-snd-card",
+                 sizeof("lito-lagoon-fp4-snd-card"))) {
+        strlcpy(hw_info->name, "lito", sizeof(hw_info->name));
+        hw_info->is_stereo_spkr = false;
     } else if (!strncmp(snd_card_name, "atoll-idp-snd-card",
                  sizeof("atoll-idp-snd-card"))) {
         strlcpy(hw_info->name, "atoll", sizeof(hw_info->name));

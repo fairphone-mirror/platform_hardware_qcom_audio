@@ -206,9 +206,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.pro.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.pro.xml \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/audio-hal/primary-hal/configs/lito/mixer_paths_lagoon_n10.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_lagoon_n10.xml \
-    vendor/qcom/opensource/audio-hal/primary-hal/configs/lito/audio_platform_info_lagoon_n10.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_platform_info_lagoon_n10.xml \
-    vendor/qcom/proprietary/mm-audio-cal/audcal/acdbdata/lito/MTP/lito-lagoon-n10-snd-card/audio_ver:$(TARGET_COPY_OUT_VENDOR)/etc/audio_ver
+    vendor/qcom/opensource/audio-hal/primary-hal/configs/lito/mixer_paths_lagoon_fp4.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_lagoon_fp4.xml \
+    vendor/qcom/opensource/audio-hal/primary-hal/configs/lito/audio_platform_info_lagoon_fp4.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_platform_info_lagoon_fp4.xml \
+    vendor/qcom/proprietary/mm-audio-cal/audcal/acdbdata/lito/MTP/lito-lagoon-fp4-snd-card/audio_ver:$(TARGET_COPY_OUT_VENDOR)/etc/audio_ver
 
 #XML Audio configuration files
 ifneq ($(TARGET_USES_AOSP_FOR_AUDIO), true)

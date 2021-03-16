@@ -73,6 +73,7 @@
 #define PLATFORM_INFO_XML_PATH_TDM_NAME  "audio_platform_info_tdm.xml"
 
 #define PLATFORM_INFO_XML_PATH_N10  "audio_platform_info_lagoon_n10.xml"
+#define PLATFORM_INFO_XML_PATH_FP4  "audio_platform_info_lagoon_fp4.xml"
 #include <linux/msm_audio.h>
 #if defined (PLATFORM_MSM8998) || (PLATFORM_SDM845) || (PLATFORM_SDM710) || \
     defined (PLATFORM_QCS605) || defined (PLATFORM_MSMNILE) || \
@@ -1820,6 +1821,8 @@ static void update_codec_type_and_interface(struct platform_data * my_data,
                    sizeof("atoll-idp-snd-card")) ||
          !strncmp(snd_card_name, "lito-lagoon-n10-snd-card",
                    sizeof("lito-lagoon-n10-snd-card")) ||
+         !strncmp(snd_card_name, "lito-lagoon-fp4-snd-card",
+                   sizeof("lito-lagoon-n10-snd-card")) ||
          !strncmp(snd_card_name, "atoll-qrd-snd-card",
                    sizeof("atoll-qrd-snd-card")) ||
          !strncmp(snd_card_name, "bengal-idp-snd-card",
@@ -3417,6 +3420,10 @@ void *platform_init(struct audio_device *adev)
     } else if (!strncmp(snd_card_name, "lito-lagoon-n10-snd-card",
                sizeof("lito-lagoon-n10-snd-card"))) {
         platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_N10),
+		     my_data, PLATFORM);
+    } else if (!strncmp(snd_card_name, "lito-lagoon-fp4-snd-card",
+               sizeof("lito-lagoon-fp4-snd-card"))) {
+        platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_FP4),
 		     my_data, PLATFORM);
     } else if (my_data->is_internal_codec) {
         platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_INTCODEC_NAME),

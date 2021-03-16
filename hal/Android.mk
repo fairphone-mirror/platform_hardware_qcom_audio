@@ -374,6 +374,10 @@ endif
 LOCAL_SHARED_LIBRARIES += libbase libhidlbase libutils android.hardware.power@1.2 liblog
 LOCAL_SRC_FILES += audio_perf.cpp
 
+#fp4 AW882xx Smart PA add
+LOCAL_CFLAGS += -DAWINIC_SMARTPA_ENABLE
+LOCAL_SRC_FILES += audio_extn/aw882xx_feedback.c
+
 ifeq ($(strip $(AUDIO_FEATURE_ENABLED_FM_TUNER_EXT)),true)
     LOCAL_CFLAGS += -DFM_TUNER_EXT_ENABLED
 endif
