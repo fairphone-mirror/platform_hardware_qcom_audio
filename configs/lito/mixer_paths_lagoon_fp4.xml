@@ -460,10 +460,11 @@
     <ctl name="MultiMedia16 Mixer SLIM_8_TX" value="0" />
     <ctl name="MultiMedia16 Mixer USB_AUDIO_TX" value="0" />
 
-    <ctl name="aw_dev_0_prof" value="Music" />
-    <ctl name="aw_dev_1_prof" value="Music" />
-    <ctl name="aw_dev_0_switch" value="Disable" />
-    <ctl name="aw_dev_1_switch" value="Disable" />
+    <ctl name="aw882xx_mode_switch_l" value="Spk" />
+    <ctl name="aw882xx_pa_switch_l" value="Off" />
+    <ctl name="aw882xx_mode_switch_r" value="Spk" />
+    <ctl name="aw882xx_pa_switch_r" value="Off" />
+    <ctl name="QUIN_MI2S_RX Format" value="S32_LE" />
 
     <!-- These are audio route (FE to BE) specific mixer settings -->
     <path name="gsm-mode">
@@ -3296,20 +3297,20 @@
     </path>
 
     <path name="speaker">
-        <ctl name="aw_dev_0_prof" value="Music" />
-        <ctl name="aw_dev_1_prof" value="Music" />
-        <ctl name="aw_dev_0_switch" value="Enable" />
-        <ctl name="aw_dev_1_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_l" value="Spk" />
+        <ctl name="aw882xx_pa_switch_l" value="On" />
+        <ctl name="aw882xx_mode_switch_r" value="Spk" />
+        <ctl name="aw882xx_pa_switch_r" value="On" />
     </path>
 
     <path name="speaker-mono">
-        <ctl name="aw_dev_0_prof" value="Music" />
-        <ctl name="aw_dev_0_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_r" value="Spk" />
+        <ctl name="aw882xx_pa_switch_r" value="On" />
     </path>
 
     <path name="speaker-mono-2">
-        <ctl name="aw_dev_1_prof" value="Music" />
-	<ctl name="aw_dev_1_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_l" value="Spk" />
+        <ctl name="aw882xx_pa_switch_l" value="On" />
     </path>
 
     <path name="speaker-safe">
@@ -3361,8 +3362,8 @@
     </path>
 
     <path name="handset">
-        <ctl name="aw_dev_0_prof" value="Receiver" />
-        <ctl name="aw_dev_0_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_l" value="Rcv" />
+        <ctl name="aw882xx_pa_switch_l" value="On" />
     </path>
 
     <path name="handset-mic">
@@ -3440,20 +3441,20 @@
     </path>
 
     <path name="voice-speaker">
-        <ctl name="aw_dev_1_prof" value="Voice" />
-        <ctl name="aw_dev_1_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_r" value="Voice" />
+        <ctl name="aw882xx_pa_switch_r" value="On" />
     </path>
 
     <path name="voice-speaker-stereo">
-        <ctl name="aw_dev_0_prof" value="Voice" />
-        <ctl name="aw_dev_1_prof" value="Voice" />
-        <ctl name="aw_dev_0_switch" value="Enable" />
-        <ctl name="aw_dev_1_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_l" value="Voice" />
+        <ctl name="aw882xx_pa_switch_l" value="On" />
+        <ctl name="aw882xx_mode_switch_r" value="Voice" />
+        <ctl name="aw882xx_pa_switch_r" value="On" />
     </path>
 
     <path name="voice-speaker-2">
-        <ctl name="aw_dev_1_prof" value="Voice" />
-        <ctl name="aw_dev_1_switch" value="Enable" />
+        <ctl name="aw882xx_mode_switch_l" value="Voice" />
+        <ctl name="aw882xx_pa_switch_l" value="On" />
     </path>
 
     <path name="voice-speaker-mic">
