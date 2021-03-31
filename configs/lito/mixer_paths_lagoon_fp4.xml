@@ -135,7 +135,7 @@
     <ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia15" value="0" />
     <ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia16" value="0" />
 
-    <ctl name="QUIN_MI2S_RX Channels" value="One" />
+    <ctl name="QUIN_MI2S_RX Channels" value="Two" />
 
     <ctl name="USB_AUDIO_RX Audio Mixer MultiMedia1" value="0" />
     <ctl name="USB_AUDIO_RX Audio Mixer MultiMedia2" value="0" />
@@ -303,6 +303,7 @@
     <ctl name="WSA_AIF_VI Mixer WSA_SPKR_VI_2" value="0" />
     <ctl name="WSA_RX_0_VI_FB_LCH_MUX" value="ZERO" />
     <ctl name="WSA_RX_0_VI_FB_RCH_MUX" value="ZERO" />
+    <ctl name="QUIN_MI2S_RX_VI_FB_MUX" value="ZERO" />
     <ctl name="SpkrLeft COMP Switch" value="0" />
     <ctl name="SpkrRight COMP Switch" value="0" />
     <ctl name="SpkrLeft VISENSE Switch" value="0" />
@@ -3248,6 +3249,7 @@
     </path>
 
     <path name="spkr-vi-record">
+        <ctl name="QUIN_MI2S_RX_VI_FB_MUX" value="QUIN_MI2S_TX" />
     </path>
 
     <!-- These are actual sound device specific mixer settings -->

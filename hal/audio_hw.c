@@ -1466,7 +1466,7 @@ int enable_snd_device(struct audio_device *adev,
         audio_route_apply_and_update_path(adev->audio_route, device_name);
 
 #ifdef AWINIC_SMARTPA_ENABLE
-        //audio_extn_aw882xx_start_feedback(adev, snd_device);
+        audio_extn_aw882xx_start_feedback(adev, snd_device);
 #endif
 
         if (SND_DEVICE_OUT_HEADPHONES == snd_device &&
@@ -1539,7 +1539,7 @@ int disable_snd_device(struct audio_device *adev,
             platform_set_speaker_gain_in_combo(adev, snd_device, false);
         } else {
 #ifdef AWINIC_SMARTPA_ENABLE
-            //audio_extn_aw882xx_stop_feedback(adev, snd_device);
+            audio_extn_aw882xx_stop_feedback(adev, snd_device);
 #endif
             audio_route_reset_and_update_path(adev->audio_route, device_name);
         }
