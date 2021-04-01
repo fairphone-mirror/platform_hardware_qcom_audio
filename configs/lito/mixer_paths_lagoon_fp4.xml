@@ -466,6 +466,7 @@
     <ctl name="aw882xx_mode_switch_r" value="Spk" />
     <ctl name="aw882xx_pa_switch_r" value="Off" />
     <ctl name="QUIN_MI2S_RX Format" value="S32_LE" />
+    <ctl name="QUIN_MI2S_TX Format" value="S32_LE" />
 
     <!-- These are audio route (FE to BE) specific mixer settings -->
     <path name="gsm-mode">
