@@ -83,10 +83,11 @@ static bool is_supported_feedback_on_device(snd_device_t snd_device)
         snd_device == SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES ||
         snd_device == SND_DEVICE_OUT_SPEAKER_AND_LINE ||
         snd_device == SND_DEVICE_OUT_SPEAKER_AND_USB_HEADSET ||
-        snd_device == SND_DEVICE_OUT_VOICE_SPEAKER) {
+        snd_device == SND_DEVICE_OUT_VOICE_SPEAKER ||
+        snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO) {
         ret = true;
     }
-
+	ALOGE("%s [Awinic] snd_device_out id %d is supported iv feedback or not(%d)\n",__func__, snd_device, ret);
     return ret;
 }
 int audio_extn_aw882xx_start_feedback(struct audio_device *adev, snd_device_t snd_device)
