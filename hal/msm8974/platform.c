@@ -7312,7 +7312,8 @@ snd_device_t platform_get_input_snd_device(void *platform,
                           snd_device = SND_DEVICE_IN_UNPROCESSED_MIC;
                }
            }
-       }
+        }
+        snd_device = SND_DEVICE_IN_HANDSET_DMIC_STEREO;//used for fp4
     }  else if (source == AUDIO_SOURCE_VOICE_RECOGNITION) {
         if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BUILTIN_MIC)) {
             if (my_data->fluence_in_voice_rec && channel_count == 1) {
