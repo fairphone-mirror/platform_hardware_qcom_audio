@@ -55,6 +55,8 @@
 #include "audio_hw_extn_api.h"
 #include "device_utils.h"
 
+#define AUIDO_ZOOM_FEATURE 1
+
 #if LINUX_ENABLED
 #if defined(__LP64__)
 #define VISUALIZER_LIBRARY_PATH "/usr/lib64/libqcomvisualizer.so"
@@ -533,6 +535,12 @@ struct stream_in {
     error_log_t *error_log;
 
     simple_stats_t start_latency_ms;
+
+#ifdef AUIDO_ZOOM_FEATURE
+	void *ozo_effect;
+	FILE *fp_ozo_input; //plt not add in ozo source
+	FILE *fp_ozo_output; //plt not add in ozo source
+#endif
 };
 
 typedef enum {
