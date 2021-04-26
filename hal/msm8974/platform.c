@@ -6719,11 +6719,11 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                         snd_device = SND_DEVICE_OUT_SPEAKER;
                     }else{
                         int mmiID = atoi(value);
-                        if(10<mmiID && mmiID<15 ){
+                        if((10<mmiID && mmiID<15 ) || mmiID==41){
                             snd_device = SND_DEVICE_OUT_HANDSET;
-                        }else if(14<mmiID && mmiID<19 ){
+                        }else if((14<mmiID && mmiID<19 )|| mmiID==43){
                             snd_device = SND_DEVICE_OUT_SPEAKER_EXTERNAL_1;
-                        }else if(18<mmiID && mmiID<23){
+                        }else if((18<mmiID && mmiID<23)|| mmiID==42){
                             snd_device = SND_DEVICE_OUT_SPEAKER_EXTERNAL_2;
                         }else{
                             snd_device = SND_DEVICE_OUT_SPEAKER;
@@ -7497,13 +7497,13 @@ snd_device_t platform_get_input_snd_device(void *platform,
                                               : SND_DEVICE_IN_HANDSET_MIC);
                 }else{
                     int mmiID = atoi(value);
-                    if(mmiID==11 || mmiID==15 || mmiID==19){
+                    if(mmiID==11 || mmiID==15 || mmiID==19 || mmiID==31){
                         snd_device = SND_DEVICE_IN_HANDSET_MIC;
-                    }else if(mmiID==12 || mmiID==16 || mmiID==20){
+                    }else if(mmiID==12 || mmiID==16 || mmiID==20 || mmiID==32){
                         snd_device = SND_DEVICE_IN_HANDSET_MIC_SB;
-                    }else if(mmiID==13 || mmiID==17 || mmiID==21){
+                    }else if(mmiID==13 || mmiID==17 || mmiID==21 || mmiID==33){
                         snd_device = SND_DEVICE_IN_HANDSET_MIC_NN;
-                    }else if(mmiID==14 || mmiID==18 || mmiID==22){
+                    }else if(mmiID==14 || mmiID==18 || mmiID==22 || mmiID==34){
                         snd_device = SND_DEVICE_IN_HANDSET_MIC_EXTERNAL;
                     }else{
                         snd_device = my_data->fluence_sb_enabled ? SND_DEVICE_IN_HANDSET_MIC_SB

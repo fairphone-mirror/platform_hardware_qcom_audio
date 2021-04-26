@@ -8420,6 +8420,16 @@ int adev_open_output_stream(struct audio_hw_device *dev,
 
         channels = audio_channel_count_from_out_mask(out->channel_mask);
 
+        char value[PROPERTY_VALUE_MAX] = {0};
+        bool mmihandsetOn = false;
+        if (!property_get("vendor.audio.mmi.id", value , "") && !atoi(value)) {
+            ALOGD("[%s]plt vendor.audio.mmi.id is set %d ",__func__,atoi(value));
+        }else{
+            if(atoi(value) == 41){
+                mmihandsetOn = true;
+            }
+        }
+
         if (out->flags & AUDIO_OUTPUT_FLAG_INTERACTIVE) {
             out->usecase = get_interactive_usecase(adev);
             out->config = pcm_config_low_latency;
@@ -8435,7 +8445,7 @@ int adev_open_output_stream(struct audio_hw_device *dev,
             out->stream.stop = out_stop;
             out->stream.create_mmap_buffer = out_create_mmap_buffer;
             out->stream.get_mmap_position = out_get_mmap_position;
-        } else if (out->flags & AUDIO_OUTPUT_FLAG_FAST) {
+        } else if ((out->flags & AUDIO_OUTPUT_FLAG_FAST)||(mmihandsetOn == true)) {
             out->usecase = USECASE_AUDIO_PLAYBACK_LOW_LATENCY;
             out->hal_output_suspend_supported =
                 property_get_bool("vendor.audio.hal.output.suspend.supported", false);
