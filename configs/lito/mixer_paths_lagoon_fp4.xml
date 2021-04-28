@@ -3708,14 +3708,25 @@
     </path>
 
     <path name="unprocessed-three-mic">
-        <path name="three-mic" />
+        <ctl name="TX_CDC_DMA_TX_3 Channels" value="Three" />
+        <path name="amic1" />
+        <path name="amic3" />
+        <path name="amic5" />
+    </path>
+
+    <path name="unprocessed-quad-mic">
+        <ctl name="TX_CDC_DMA_TX_3 Channels" value="Four" />
+        <path name="amic1" />
+        <path name="amic3" />
+        <path name="amic4" />
+        <path name="amic5" />
     </path>
 
     <path name="three-mic">
         <ctl name="TX_CDC_DMA_TX_3 Channels" value="Three" />
         <path name="amic1" />
         <path name="amic3" />
-        <path name="amic4" />
+        <path name="amic5" />
     </path>
 
     <path name="quad-mic">

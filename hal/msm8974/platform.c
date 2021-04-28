@@ -7357,11 +7357,11 @@ snd_device_t platform_get_input_snd_device(void *platform,
                        (channel_mask == AUDIO_CHANNEL_IN_STEREO)) &&
                        (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
                 snd_device = SND_DEVICE_IN_VOICE_REC_DMIC_STEREO;
-            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) &&
-                       (my_data->source_mic_type & SOURCE_THREE_MIC)) {
+            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) /*&&
+                       (my_data->source_mic_type & SOURCE_THREE_MIC)*/) {
                 snd_device = SND_DEVICE_IN_THREE_MIC;
-            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
-                       (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
+            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) /*&&
+                       (my_data->source_mic_type & SOURCE_QUAD_MIC)*/) {
                 snd_device = SND_DEVICE_IN_QUAD_MIC;
             }
             if (snd_device == SND_DEVICE_NONE) {
@@ -7392,8 +7392,8 @@ snd_device_t platform_get_input_snd_device(void *platform,
              } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) /*&&
                  (my_data->source_mic_type & SOURCE_THREE_MIC)*/) {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_THREE_MIC;
-             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
-                 (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
+             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) /*&&
+                 (my_data->source_mic_type & SOURCE_QUAD_MIC)*/) {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_QUAD_MIC;
              } else {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_MIC;
