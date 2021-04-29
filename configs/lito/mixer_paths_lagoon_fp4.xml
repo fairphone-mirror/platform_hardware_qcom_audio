@@ -532,7 +532,7 @@
         <ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia1" value="1" />
     </path>
     <path name="deep-buffer-playback handset">
-        <ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia1" value="1" />
+        <ctl name="RX_CDC_DMA_RX_0 Audio Mixer MultiMedia1" value="1" />
     </path>
 
     <path name="deep-buffer-playback speaker-protected">
