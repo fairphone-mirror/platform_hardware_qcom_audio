@@ -3363,6 +3363,7 @@
     </path>
 
     <path name="handset">
+        <ctl name="QUIN_MI2S_RX Channels" value="One" />
         <ctl name="aw882xx_mode_switch_l" value="Rcv" />
         <ctl name="aw882xx_pa_switch_l" value="On" />
     </path>
