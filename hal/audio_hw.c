@@ -9017,6 +9017,27 @@ static int adev_set_parameters(struct audio_hw_device *dev, const char *kvpairs)
         }
     }
 
+    ret = str_parms_get_str(parms, "HAC_FROM_MMI", value, sizeof(value));
+    if (ret >= 0) {
+       bool hac_from_mmi= false;
+       // Validate parameter value
+       if (!strncmp("TRUE", value, sizeof("TRUE"))) {
+          hac_from_mmi = true;
+       } else if (!strncmp("FALSE", value, sizeof("FALSE"))) {
+          hac_from_mmi = false;
+       } else {
+          ALOGE("%s: Unexpected HAC_FROM_MMI value of %s", __func__, value);
+          status = -EINVAL;
+       }
+       if (status == 0) {
+          if (adev->is_hac_from_MMI != hac_from_mmi) {
+             // Updated stored value
+             adev->is_hac_from_MMI = hac_from_mmi;
+             ALOGE("%s: Setting HAC_FROM_MMI value to %d", __func__, hac_from_mmi);
+          }
+       }
+    }
+
     //handle vr audio setparam
     ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_VR_AUDIO_MODE,
         value, sizeof(value));
