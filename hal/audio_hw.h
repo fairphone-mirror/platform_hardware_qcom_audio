@@ -55,7 +55,7 @@
 #include "audio_hw_extn_api.h"
 #include "device_utils.h"
 
-#define AUIDO_ZOOM_FEATURE 1
+#define AUIDO_ZOOM_FEATURE 0
 
 #if LINUX_ENABLED
 #if defined(__LP64__)
