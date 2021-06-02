@@ -6821,10 +6821,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
                     snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_BROADSIDE;
                 else
                     snd_device = my_data->fluence_sb_enabled ?
-                                     SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_SB
-                                     : SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                                     SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
+                                     : SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
             }
-            adev->acdb_settings |= DMIC_FLAG;
+            //adev->acdb_settings |= DMIC_FLAG;
         } else
             snd_device = my_data->fluence_sb_enabled ?
                              SND_DEVICE_IN_SPEAKER_MIC_SB
@@ -6880,10 +6880,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
                         snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_BROADSIDE;
                     else
                         snd_device = my_data->fluence_sb_enabled ?
-                                         SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_SB
-                                         : SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                                         SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
+                                         : SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
                 }
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
             } else
                 snd_device = my_data->fluence_sb_enabled ?
                                  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
@@ -6930,10 +6930,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
                         snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_BROADSIDE;
                     else
                         snd_device = my_data->fluence_sb_enabled ?
-                                         SND_DEVICE_IN_SPEAKER_DMIC_AEC_SB
-                                         : SND_DEVICE_IN_SPEAKER_DMIC_AEC;
+                                         SND_DEVICE_IN_SPEAKER_MIC_AEC_SB
+                                         : SND_DEVICE_IN_SPEAKER_MIC_AEC;
                 }
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
             } else
                 snd_device = my_data->fluence_sb_enabled ?
                                  SND_DEVICE_IN_SPEAKER_MIC_AEC_SB
@@ -6975,10 +6975,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
                         snd_device = SND_DEVICE_IN_SPEAKER_DMIC_NS_BROADSIDE;
                     else
                         snd_device = my_data->fluence_sb_enabled ?
-                                         SND_DEVICE_IN_SPEAKER_DMIC_NS_SB
-                                         : SND_DEVICE_IN_SPEAKER_DMIC_NS;
+                                         SND_DEVICE_IN_SPEAKER_MIC_NS_SB
+                                         : SND_DEVICE_IN_SPEAKER_MIC_NS;
                 }
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
             } else
                 snd_device = my_data->fluence_sb_enabled ?
                                  SND_DEVICE_IN_SPEAKER_MIC_NS_SB
