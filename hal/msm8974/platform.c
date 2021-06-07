@@ -7200,7 +7200,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                     adev->acdb_settings |= TMIC_FLAG;
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_TMIC;
                 } else {
-                    adev->acdb_settings |= DMIC_FLAG;
+                    //adev->acdb_settings |= DMIC_FLAG;
                     if (my_data->fluence_mode == FLUENCE_BROADSIDE)
                        snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC_BROADSIDE;
                     else
