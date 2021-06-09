@@ -7962,7 +7962,14 @@ int adev_open_output_stream(struct audio_hw_device *dev,
         }
         ALOGV("%s: car_audio_stream %x", __func__, out->car_audio_stream);
     }
-
+    bool mmitest = false;
+    char value[PROPERTY_VALUE_MAX];
+    property_get("vendor.audio.mmi.id", value, "0");
+    ALOGD("vendor.audio.mmi.id = %d",atoi(value));
+    if (atoi(value) == 100)  {
+        ALOGE("vendor.audio.mmi.id==100, not used compress offload");
+        mmitest = true;
+    }
     /* Check for VOIP usecase */
     if (is_voip_rx) {
         if (!voice_extn_is_compress_voip_supported()) {
@@ -8018,8 +8025,8 @@ int adev_open_output_stream(struct audio_hw_device *dev,
         out->config.period_size = HDMI_MULTI_PERIOD_BYTES / (out->config.channels *
                                                          audio_bytes_per_sample(config->format));
         out->config.format = pcm_format_from_audio_format(out->format);
-    } else if ((out->flags & AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD) ||
-               (out->flags == AUDIO_OUTPUT_FLAG_DIRECT)) {
+    } else if ((mmitest == false)&&((out->flags & AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD) ||
+               (out->flags == AUDIO_OUTPUT_FLAG_DIRECT))) {
         pthread_mutex_lock(&adev->lock);
         bool offline = (adev->card_status == CARD_STATUS_OFFLINE);
         pthread_mutex_unlock(&adev->lock);
