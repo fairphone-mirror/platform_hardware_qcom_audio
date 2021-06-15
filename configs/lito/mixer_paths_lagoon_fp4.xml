@@ -3552,7 +3552,8 @@
     </path>
 
     <path name="voice-speaker-mic">
-        <path name="speaker-mic" />
+        <ctl name="TX_CDC_DMA_TX_3 Channels" value="One" />
+        <path name="amic1" />
     </path>
 
     <path name="voice-headphones">
