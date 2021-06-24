@@ -6819,10 +6819,17 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
                        (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
                 if (my_data->fluence_mode == FLUENCE_BROADSIDE)
                     snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_BROADSIDE;
-                else
-                    snd_device = my_data->fluence_sb_enabled ?
+                else{
+                    if(in->enable_aec==false){
+                        ALOGE("%s:AEC off acdb_id=113", __func__);
+                        snd_device = SND_DEVICE_IN_SPEAKER_MIC_NS;
+                    }else{
+                        ALOGE("%s:AEC on acdb_id=114", __func__);
+                        snd_device = my_data->fluence_sb_enabled ?
                                      SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
                                      : SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    }
+                }
             }
             //adev->acdb_settings |= DMIC_FLAG;
         } else
