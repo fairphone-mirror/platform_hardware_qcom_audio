@@ -6806,7 +6806,7 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
 {
     struct audio_device *adev = my_data->adev;
     snd_device_t snd_device = SND_DEVICE_NONE;
-
+    ALOGE("%s: voip call ecns set enabled default", __func__);
     if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
         if (my_data->fluence_in_spkr_mode) {
             if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
@@ -6870,7 +6870,7 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
 {
     struct audio_device *adev = my_data->adev;
     snd_device_t snd_device = SND_DEVICE_NONE;
-
+    ALOGE("%s: voip call ecns set disabled default", __func__);
     if (in != NULL && in->enable_aec && in->enable_ns) {
         if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if (my_data->fluence_in_spkr_mode) {
