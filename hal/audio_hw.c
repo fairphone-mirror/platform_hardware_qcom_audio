@@ -7198,35 +7198,6 @@ static ssize_t in_read(struct audio_stream_in *stream, void *buffer,
             } else if (ret < 0) {
                 ret = -errno;
             }
-#ifdef AUIDO_ZOOM_FEATURE
-	//if (in->fp_ozo_input) {//plt not add in ozo
-    //    ALOGD("%s: fwrite fp_ozo_input dump file \n", __func__);
-    //    fwrite(buffer, 1, bytes, in->fp_ozo_input);
-   	// }
-			// OZO Audio as pre-processing step
-            //if (!ret && bytes > 0 && in->ozo_effect) {
-            if (in->ozo_effect) {
-                ALOGD("%s: ozoprocess  in->ozo_effect enter\n", __func__);
-                int framecount = bytes /  audio_bytes_per_sample(in->format);
-                audio_buffer_t inBuffer, outBuffer;
-
-                inBuffer.raw = buffer;
-                inBuffer.frameCount = framecount / audio_channel_count_from_out_mask(in->channel_mask);
-                outBuffer.raw = NULL;
-                // Special trick to signal that input format is actually 8_24
-                // The effect has been differently configured originally and cannot be changed anymore...
-                outBuffer.frameCount = in->format;
-                ALOGD("%s:ozoprocess!bytes = %zu ,framecount = %d , inBuffer.frameCount = %zu", __func__,bytes,framecount,inBuffer.frameCount);
-                effect_handle_t effect = (effect_handle_t) in->ozo_effect;
-                (*effect)->process(effect, &inBuffer, &outBuffer);
-            }else{
-                ALOGD("%s: ozoprocess: effect in audio_hw.c is not processed\n", __func__);
-            }
-	//if (in->fp_ozo_output) {//plt not add in ozo
-    //    ALOGD("%s: fwrite fp_ozo_output dump file \n", __func__);
-    //    fwrite(buffer, 1, bytes, in->fp_ozo_output);
-   	// }
-#endif
         }
         /* bytes read is always set to bytes for non compress usecases */
         bytes_read = bytes;
@@ -7427,16 +7398,6 @@ static int add_remove_audio_effect(const struct audio_stream *stream,
                 select_devices(in->dev, in->usecase);
         }
     }
-#ifdef AUIDO_ZOOM_FEATURE
-    // Check if OZO Audio capture effect
-    ALOGD("%s: ozoprocess  ozo_effect_uuid\n", __func__);
-    #define EFFECT_UUID_OZO { 0x7e384a3b, 0x7850, 0x4a64, 0xa097, { 0x88, 0x42, 0x50, 0xd8, 0xa7, 0x37 } }
-    effect_uuid_t ozo_effect_uuid = EFFECT_UUID_OZO;
-    if (memcmp(&desc.uuid, &ozo_effect_uuid, sizeof(effect_uuid_t)) == 0) {
-        in->ozo_effect = effect;
-        ALOGD("ozo effect accepted for processing chain");
-    }
-#endif
 
 exit:
     pthread_mutex_unlock(&in->dev->lock);
@@ -9478,25 +9439,6 @@ static int adev_open_input_stream(struct audio_hw_device *dev,
     list_init(&in->ns_list);
     in->mmap_shared_memory_fd = -1; // not open
 
-/*
-#ifdef AUIDO_ZOOM_FEATURE
-	if (!in->fp_ozo_input) {
-        ALOGD("%s: Opening ozo_input.pcm  \n", __func__);
-        in->fp_ozo_input = fopen("/data/ozo_input.pcm", "wb");
-	 if (!in->fp_ozo_input) {
-      	 ALOGD("%s: Opening ozo_input.pcm fail !\n", __func__);
-    	}
-	
-    }
-	if (!in->fp_ozo_output) {
-        ALOGD("%s: Opening ozo_output.pcm \n", __func__);
-        in->fp_ozo_output = fopen("/data/ozo_output.pcm", "wb");
-	 if (!in->fp_ozo_output) {
-      	 ALOGD("%s: Opening ozo_output.pcm fail !\n", __func__);
-    	}
-    }
-#endif
-*/
     ALOGV("%s: source %d, config->channel_mask %#x", __func__, source, config->channel_mask);
     if (source == AUDIO_SOURCE_VOICE_UPLINK ||
         source == AUDIO_SOURCE_VOICE_DOWNLINK) {
@@ -9846,18 +9788,7 @@ static void adev_close_input_stream(struct audio_hw_device *dev,
     struct audio_device *adev = (struct audio_device *)dev;
 
     ALOGD("%s: enter:stream_handle(%p)",__func__, in);
-/*
-#ifdef AUIDO_ZOOM_FEATURE
-	if (in->fp_ozo_input) {
-        ALOGD("%s: fclose fp_ozo_input dump file \n", __func__);
-         fclose(in->fp_ozo_input);
-    }
-	if (in->fp_ozo_output) {
-        ALOGD("%s: fclose fp_ozo_output dump file \n", __func__);
-        fclose(in->fp_ozo_output);
-    }
-#endif
-*/
+
     if (in == NULL) {
         ALOGE("%s: audio_stream_in ptr is NULL", __func__);
         return;
