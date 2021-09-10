@@ -8405,19 +8405,19 @@ int adev_open_output_stream(struct audio_hw_device *dev,
         if (out->flags & AUDIO_OUTPUT_FLAG_INTERACTIVE) {
             out->usecase = get_interactive_usecase(adev);
             out->config = pcm_config_low_latency;
-        } else if (out->flags & AUDIO_OUTPUT_FLAG_RAW) {
+        } /*else if (out->flags & AUDIO_OUTPUT_FLAG_RAW) {
             out->usecase = USECASE_AUDIO_PLAYBACK_ULL;
             out->realtime = may_use_noirq_mode(adev, USECASE_AUDIO_PLAYBACK_ULL,
                                                out->flags);
             out->config = out->realtime ? pcm_config_rt : pcm_config_low_latency;
-        } else if (out->flags & AUDIO_OUTPUT_FLAG_MMAP_NOIRQ) {
+        } */else if (out->flags & AUDIO_OUTPUT_FLAG_MMAP_NOIRQ) {
             out->usecase = USECASE_AUDIO_PLAYBACK_MMAP;
             out->config = pcm_config_mmap_playback;
             out->stream.start = out_start;
             out->stream.stop = out_stop;
             out->stream.create_mmap_buffer = out_create_mmap_buffer;
             out->stream.get_mmap_position = out_get_mmap_position;
-        } else if ((out->flags & AUDIO_OUTPUT_FLAG_FAST)||(mmihandsetOn == true)) {
+        } else if ((out->flags & AUDIO_OUTPUT_FLAG_FAST)||(mmihandsetOn == true)||(out->flags & AUDIO_OUTPUT_FLAG_RAW)) {
             out->usecase = USECASE_AUDIO_PLAYBACK_LOW_LATENCY;
             out->hal_output_suspend_supported =
                 property_get_bool("vendor.audio.hal.output.suspend.supported", false);
