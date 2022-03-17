@@ -9177,6 +9177,15 @@ static int adev_set_mode(struct audio_hw_device *dev, audio_mode_t mode)
         ALOGD("%s: mode %d , prev_mode %d \n", __func__, mode , adev->mode);
         adev->prev_mode = adev->mode; /* prev_mode is kept to handle voip concurrency*/
         adev->mode = mode;
+
+        //[BUG]-Add-begin by jie.zhang 2022-03-17 [FP4-3579]Wifi Reduce SAR
+        if (mode == AUDIO_MODE_IN_CALL) {
+            property_set("vendor.sys.rf.sar.status", "0");
+        } else if (mode == AUDIO_MODE_NORMAL) {
+            property_set("vendor.sys.rf.sar.status", "1");
+        }
+        //[BUG]-Add-end by jie.zhang
+
         if (mode == AUDIO_MODE_CALL_SCREEN) {
             adev->current_call_output = adev->primary_output;
             voice_start_call(adev);
