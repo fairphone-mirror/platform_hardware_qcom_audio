@@ -7213,7 +7213,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                     else
                        snd_device = my_data->fluence_sb_enabled ?
                                         SND_DEVICE_IN_VOICE_SPEAKER_DMIC_SB
-                                        : SND_DEVICE_IN_VOICE_SPEAKER_TMIC;
+                                        : SND_DEVICE_IN_VOICE_SPEAKER_MIC;
                 }
                 if (audio_extn_hfp_is_active(adev))
                     platform_set_echo_reference(adev, true, out_devices);
@@ -7226,7 +7226,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                                      SND_DEVICE_IN_VOICE_SPEAKER_MIC_SB
                                      : (my_data->fluence_nn_enabled ?
                                          SND_DEVICE_IN_VOICE_SPEAKER_MIC_NN
-                                         : SND_DEVICE_IN_VOICE_SPEAKER_TMIC);
+                                         : SND_DEVICE_IN_VOICE_SPEAKER_MIC);
                     if (audio_extn_hfp_is_active(adev))
                         platform_set_echo_reference(adev, true, out_devices);
                 }
@@ -7241,7 +7241,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                 //if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
                 //    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
                 //} else {
-                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_TMIC;
+                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC;
                 //}
             } else {
                 snd_device = SND_DEVICE_IN_HANDSET_MIC;
