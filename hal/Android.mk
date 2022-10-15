@@ -136,7 +136,7 @@ endif
 
 LOCAL_CFLAGS += -Wno-macro-redefined
 
-LOCAL_HEADER_LIBRARIES := libhardware_headers
+LOCAL_HEADER_LIBRARIES := libhardware_headers qti_kernel_headers
 
 LOCAL_SRC_FILES := \
     audio_hw.c \
@@ -186,11 +186,6 @@ ifneq ($(BOARD_OPENSOURCE_DIR), )
 else
   LOCAL_C_INCLUDES += vendor/qcom/opensource/core-utils/fwk-detect
 endif # BOARD_OPENSOURCE_DIR
-
-LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
-LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include/audio
-LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/techpack/audio/include
-LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
 
 
 # Hardware specific feature
@@ -258,7 +253,7 @@ ifeq ($(strip $(AUDIO_FEATURE_ENABLED_QAP)),true)
 LOCAL_CFLAGS += -DQAP_EXTN_ENABLED -Wno-tautological-pointer-compare
 LOCAL_SRC_FILES += audio_extn/qap.c
 LOCAL_C_INCLUDES += $(TARGET_OUT_HEADERS)/mm-audio/qap_wrapper/
-LOCAL_HEADER_LIBRARIES += audio_qaf_headers
+LOCAL_HEADER_LIBRARIES += audio_qaf_headers qti_kernel_headers
 LOCAL_SHARED_LIBRARIES += libqap_wrapper liblog
 endif
 
@@ -266,14 +261,6 @@ ifeq ($(strip $(AUDIO_FEATURE_ENABLED_LISTEN)),true)
     LOCAL_CFLAGS += -DAUDIO_LISTEN_ENABLED
     LOCAL_C_INCLUDES += $(TARGET_OUT_HEADERS)/mm-audio/audio-listen
     LOCAL_SRC_FILES += audio_extn/listen.c
-endif
-
-# Hardware specific feature
-ifeq ($(TARGET_COMPILE_WITH_MSM_KERNEL),true)
-        LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
-        LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include/audio
-        LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/techpack/audio/include
-        LOCAL_ADDITIONAL_DEPENDENCIES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
 endif
 
 # Legacy feature
