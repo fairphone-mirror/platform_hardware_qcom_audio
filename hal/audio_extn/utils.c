@@ -930,7 +930,11 @@ void audio_extn_utils_update_stream_app_type_cfg_for_usecase(
 
     switch(usecase->type) {
     case PCM_PLAYBACK:
-        audio_extn_utils_update_stream_output_app_type_cfg(adev->platform,
+        if (usecase->id == USECASE_AUDIO_PLAYBACK_VOIP
+                              || adev->mode == AUDIO_MODE_IN_COMMUNICATION)
+            usecase->stream.out->app_type_cfg.app_type = APP_TYPE_VOIP_AUDIO;
+        else
+            audio_extn_utils_update_stream_output_app_type_cfg(adev->platform,
                                                 &adev->streams_output_cfg_list,
                                                 &usecase->stream.out->device_list,
                                                 usecase->stream.out->flags,
