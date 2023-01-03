@@ -287,22 +287,22 @@ persist.vendor.audio.apptype.multirec.enabled=false
 
 ##fluencetype can be "fluence" or "fluencepro" or "none"
 PRODUCT_PROPERTY_OVERRIDES += \
-ro.vendor.audio.sdk.fluencetype=fluence\
+ro.vendor.audio.sdk.fluencetype=none\
 persist.vendor.audio.fluence.voicecall=true\
 persist.vendor.audio.fluence.voicerec=false\
 persist.vendor.audio.fluence.speaker=true\
-persist.vendor.audio.fluence.tmic.enabled=true
+persist.vendor.audio.fluence.tmic.enabled=false
 
 ##speaker protection v4 switch and ADSP AFE API version
 PRODUCT_PROPERTY_OVERRIDES += \
-persist.vendor.audio.speaker.prot.enable=false\
-persist.vendor.audio.spv4.enable=false\
+persist.vendor.audio.speaker.prot.enable=true\
+persist.vendor.audio.spv4.enable=true\
 persist.vendor.audio.avs.afe_api_version=9
 
 ##bcl aka vbat monitor feature enable by default
 PRODUCT_PROPERTY_OVERRIDES += \
-persist.vendor.audio.vbat.enabled=false\
-persist.vendor.audio.bcl.enabled=false\
+persist.vendor.audio.vbat.enabled=true\
+persist.vendor.audio.bcl.enabled=true\
 
 #disable tunnel encoding
 PRODUCT_PROPERTY_OVERRIDES += \
