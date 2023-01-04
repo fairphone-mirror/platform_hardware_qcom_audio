@@ -977,8 +977,8 @@ static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_2] = 130,
     [SND_DEVICE_OUT_VOICE_HANDSET] = 7,
     [SND_DEVICE_OUT_VOICE_SPEAKER] = 14,
-    [SND_DEVICE_OUT_VOICE_SPEAKER_STEREO] = 15,
-    [SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT] = 15,
+    [SND_DEVICE_OUT_VOICE_SPEAKER_STEREO] = 14,
+    [SND_DEVICE_OUT_VOICE_SPEAKER_STEREO_VBAT] = 14,
     [SND_DEVICE_OUT_VOICE_SPEAKER_VBAT] = 14,
     [SND_DEVICE_OUT_VOICE_SPEAKER_2] = 14,
     [SND_DEVICE_OUT_VOICE_SPEAKER_WSA] = 135,
@@ -3210,14 +3210,14 @@ static void get_source_mic_type(struct platform_data * my_data)
 {
     // support max to mono, example if max count is 3, usecase supports Three, dual and mono mic
     switch (my_data->max_mic_count) {
-        case 10:
+        /*case 10:
             my_data->source_mic_type |= SOURCE_DEC_MIC;
         case 8:
             my_data->source_mic_type |= SOURCE_OCT_MIC;
         case 6:
             my_data->source_mic_type |= SOURCE_HEX_MIC;
         case 4:
-            my_data->source_mic_type |= SOURCE_QUAD_MIC;
+            my_data->source_mic_type |= SOURCE_QUAD_MIC;*/
         case 3:
             my_data->source_mic_type |= SOURCE_THREE_MIC;
         case 2:
@@ -7220,10 +7220,11 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
 
     if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
         if (my_data->fluence_in_spkr_mode) {
-            if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+            /*if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                 (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                 snd_device = SND_DEVICE_IN_SPEAKER_QMIC_AEC_NS;
-            } else if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
+            } else */
+            if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
                        (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                     snd_device = my_data->fluence_nn_enabled ?
                                     SND_DEVICE_IN_SPEAKER_TMIC_NN
@@ -7291,10 +7292,11 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
     if (in != NULL && in->enable_aec && in->enable_ns) {
         if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if (my_data->fluence_in_spkr_mode) {
-                if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                /*if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                     snd_device = SND_DEVICE_IN_SPEAKER_QMIC_AEC_NS;
-                } else if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
+                } else */
+                if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
                            (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                         snd_device = my_data->fluence_nn_enabled ?
                                          SND_DEVICE_IN_SPEAKER_TMIC_NN
@@ -7349,10 +7351,11 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
     } else if (in != NULL && in->enable_aec) {
         if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if (my_data->fluence_in_spkr_mode) {
-                if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                /*if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                     snd_device = SND_DEVICE_IN_SPEAKER_QMIC_AEC;
-                } else if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
+                } else */
+                if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
                            (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                         snd_device = SND_DEVICE_IN_SPEAKER_TMIC_AEC;
                 } else if ((my_data->fluence_type & FLUENCE_DUAL_MIC) &&
@@ -7394,10 +7397,11 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
     } else if (in != NULL && in->enable_ns) {
         if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if (my_data->fluence_in_spkr_mode) {
-                if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                /*if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                     snd_device = SND_DEVICE_IN_SPEAKER_QMIC_NS;
-                } else if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
+                } else */
+                if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
                            (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                         snd_device = SND_DEVICE_IN_SPEAKER_TMIC_NS;
                 } else if ((my_data->fluence_type & FLUENCE_DUAL_MIC) &&
@@ -7625,11 +7629,12 @@ snd_device_t platform_get_input_snd_device(void *platform,
                 (my_data->fluence_in_voice_call ||
                  my_data->fluence_in_hfp_call) &&
                 my_data->fluence_in_spkr_mode) {
-                if((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                /*if((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                    (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                     adev->acdb_settings |= QMIC_FLAG;
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_QMIC;
-                } else if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
+                } else */
+                if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
                            (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                     adev->acdb_settings |= TMIC_FLAG;
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_TMIC;
@@ -7731,7 +7736,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
             } else if (my_data->source_mic_type & SOURCE_HEX_MIC) {
                    snd_device = SND_DEVICE_IN_HANDSET_GENERIC_6MIC;
             } else if (my_data->source_mic_type & SOURCE_QUAD_MIC) {
-                   snd_device = SND_DEVICE_IN_HANDSET_GENERIC_QMIC;
+                   snd_device = SND_DEVICE_IN_HANDSET_GENERIC_DMIC;
             } else if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
                    snd_device = SND_DEVICE_IN_HANDSET_GENERIC_DMIC;
             }  else
@@ -7786,7 +7791,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                          snd_device = SND_DEVICE_IN_UNPROCESSED_THREE_MIC;
                } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
                           (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
-                          snd_device = SND_DEVICE_IN_UNPROCESSED_QUAD_MIC;
+                          snd_device = SND_DEVICE_IN_UNPROCESSED_THREE_MIC;
                } else {
                           snd_device = SND_DEVICE_IN_UNPROCESSED_MIC;
                }
@@ -7795,13 +7800,14 @@ snd_device_t platform_get_input_snd_device(void *platform,
     }  else if (source == AUDIO_SOURCE_VOICE_RECOGNITION) {
         if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BUILTIN_MIC)) {
             if (my_data->fluence_in_voice_rec && channel_count == 1) {
-                if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                /*if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                     if (in != NULL && in->enable_aec)
                         snd_device = SND_DEVICE_IN_HANDSET_QMIC_AEC;
                     else
                         snd_device = SND_DEVICE_IN_VOICE_REC_QMIC_FLUENCE;
-                } else if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                } else */
+                if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                     if (in != NULL && in->enable_aec)
                         snd_device = SND_DEVICE_IN_HANDSET_TMIC_AEC;
@@ -7825,7 +7831,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                 snd_device = SND_DEVICE_IN_THREE_MIC;
             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
                        (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
-                snd_device = SND_DEVICE_IN_QUAD_MIC;
+                snd_device = SND_DEVICE_IN_THREE_MIC;
             }
             if (snd_device == SND_DEVICE_NONE) {
                 if (in != NULL && in->enable_aec) {
@@ -7857,7 +7863,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                  snd_device = SND_DEVICE_IN_UNPROCESSED_THREE_MIC;
              } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
                  (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
-                 snd_device = SND_DEVICE_IN_UNPROCESSED_QUAD_MIC;
+                 snd_device = SND_DEVICE_IN_UNPROCESSED_THREE_MIC;
              } else {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_MIC;
              }
@@ -7895,11 +7901,12 @@ snd_device_t platform_get_input_snd_device(void *platform,
         if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BUILTIN_MIC) &&
                 (channel_count == 1 || channel_count == 2)) {
             if(my_data->fluence_in_audio_rec) {
-               if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+               /*if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
                     snd_device = SND_DEVICE_IN_HANDSET_QMIC;
                     platform_set_echo_reference(adev, true, out_devices);
-                } else if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
+                } else */
+               if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
                     (my_data->source_mic_type & SOURCE_THREE_MIC)) {
                     snd_device = SND_DEVICE_IN_HANDSET_TMIC_FLUENCE_PRO;
                 } else if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
@@ -7950,11 +7957,12 @@ snd_device_t platform_get_input_snd_device(void *platform,
             !(compare_device_type(&in_devices, AUDIO_DEVICE_IN_VOICE_CALL)) &&
             !(compare_device_type(&in_devices, AUDIO_DEVICE_IN_COMMUNICATION))) {
         if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BUILTIN_MIC)) {
-            if ((in && (audio_extn_ssr_get_stream() == in)) ||
+            /*if ((in && (audio_extn_ssr_get_stream() == in)) ||
                 ((my_data->source_mic_type & SOURCE_QUAD_MIC) &&
                  channel_mask == AUDIO_CHANNEL_INDEX_MASK_4))
-                snd_device = SND_DEVICE_IN_QUAD_MIC;
-            else if ((my_data->source_mic_type & SOURCE_THREE_MIC) &&
+                snd_device = SND_DEVICE_IN_QUAD_MIC;//plt
+            else */
+            if ((my_data->source_mic_type & SOURCE_THREE_MIC) &&
                        channel_mask == AUDIO_CHANNEL_INDEX_MASK_3)
                 snd_device = SND_DEVICE_IN_THREE_MIC;
             else if ((my_data->fluence_type & (FLUENCE_DUAL_MIC | FLUENCE_TRI_MIC | FLUENCE_QUAD_MIC)) &&
@@ -12180,10 +12188,17 @@ bool platform_can_enable_spkr_prot_on_device(snd_device_t snd_device)
         snd_device == SND_DEVICE_OUT_VOICE_SPEAKER ||
         snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2 ||
         snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_WSA ||
-        snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2_WSA) {
+        snd_device == SND_DEVICE_OUT_VOICE_SPEAKER_2_WSA ||
+        snd_device == SND_DEVICE_OUT_VOIP_SPEAKER) {
         ret = true;
     }
-
+    if (ret) {
+        ALOGV("%s [Awinic] snd_device_out id %d is supported iv feedback\n",
+                                     __func__, snd_device);
+    } else {
+        ALOGV("%s [Awinic] unsupport snd_device_out id: %d\n",
+                                       __func__, snd_device);
+   }
     return ret;
 }
 

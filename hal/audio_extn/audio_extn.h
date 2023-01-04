@@ -1503,4 +1503,8 @@ snd_device_t audio_extn_get_loopback_snd_device(struct audio_device *adev,
 void audio_get_vendor_config_path(char* config_file_path, int path_size);
 bool audio_extn_is_concurrent_pcm_record_enabled();
 bool audio_extn_is_concurrent_low_latency_pcm_record_enabled();
+
+int audio_extn_aw882xx_start_feedback(struct audio_device *adev, snd_device_t snd_device);
+void audio_extn_aw882xx_stop_feedback(struct audio_device *adev, snd_device_t snd_device);
+
 #endif /* AUDIO_EXTN_H */
