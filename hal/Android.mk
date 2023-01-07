@@ -435,7 +435,7 @@ LOCAL_SHARED_LIBRARIES += libbase libhidlbase libutils android.hardware.power@1.
 LOCAL_SRC_FILES += audio_perf.cpp
 
 #AW882xx Smart PA add
-#LOCAL_CFLAGS += -DANDROID_R
+LOCAL_CFLAGS += -DANDROID_R
 LOCAL_CFLAGS += -DAWINIC_SMARTPA_ENABLE
 LOCAL_SRC_FILES += audio_extn/aw882xx_feedback.c
 
