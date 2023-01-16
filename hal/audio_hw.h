@@ -720,6 +720,7 @@ struct audio_device {
     bool dp_allowed_for_voice;
     void *ext_hw_plugin;
 
+    bool is_hac_from_MMI;
     struct pcm_config haptics_config;
     struct pcm *haptic_pcm;
     int    haptic_pcm_device_id;

@@ -76,6 +76,8 @@
 #define PLATFORM_INFO_XML_PATH_XRFUSION  "audio_platform_info_xrfusion.xml"
 #define PLATFORM_INFO_XML_PATH_XRFUSIONULT  "audio_platform_info_xrfusionult.xml"
 
+#define PLATFORM_INFO_XML_PATH_N10  "audio_platform_info_lagoon_n10.xml"
+#define PLATFORM_INFO_XML_PATH_FP4  "audio_platform_info_lagoon_fp4.xml"
 #include <linux/msm_audio.h>
 #if defined (PLATFORM_MSM8998) || (PLATFORM_SDM845) || (PLATFORM_SDM710) || \
     defined (PLATFORM_QCS605) || defined (PLATFORM_MSMNILE) || \
@@ -527,8 +529,8 @@ static const char * const device_table[SND_DEVICE_MAX] = {
     /* Playback sound devices */
     [SND_DEVICE_OUT_HANDSET] = "handset",
     [SND_DEVICE_OUT_SPEAKER] = "speaker",
-    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_1] = "speaker-ext-1",
-    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_2] = "speaker-ext-2",
+    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_1] = "speaker-mono",
+    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_2] = "speaker-mono-2",
     [SND_DEVICE_OUT_SPEAKER_WSA] = "wsa-speaker",
     [SND_DEVICE_OUT_SPEAKER_VBAT] = "speaker-vbat",
     [SND_DEVICE_OUT_SPEAKER_REVERSE] = "speaker-reverse",
@@ -549,6 +551,7 @@ static const char * const device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_1] = "speaker-and-headphones-ext-1",
     [SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_2] = "speaker-and-headphones-ext-2",
     [SND_DEVICE_OUT_VOICE_HANDSET] = "voice-handset",
+    [SND_DEVICE_OUT_VOICE_HAC] = "voice-hac",
     [SND_DEVICE_OUT_VOICE_HAC_HANDSET] = "voice-hac-handset",
     [SND_DEVICE_OUT_VOICE_SPEAKER] = "voice-speaker",
     [SND_DEVICE_OUT_VOICE_SPEAKER_STEREO] = "voice-speaker-stereo",
@@ -643,9 +646,9 @@ static const char * const device_table[SND_DEVICE_MAX] = {
 
     /* Capture sound devices */
     [SND_DEVICE_IN_HANDSET_MIC] = "handset-mic",
-    [SND_DEVICE_IN_HANDSET_MIC_SB] = "handset-mic",
-    [SND_DEVICE_IN_HANDSET_MIC_NN] = "handset-mic",
-    [SND_DEVICE_IN_HANDSET_MIC_EXTERNAL] = "handset-mic-ext",
+    [SND_DEVICE_IN_HANDSET_MIC_SB] = "handset-mic2",
+    [SND_DEVICE_IN_HANDSET_MIC_NN] = "handset-mic3",
+    [SND_DEVICE_IN_HANDSET_MIC_EXTERNAL] = "handset-mic4",
     [SND_DEVICE_IN_HANDSET_MIC_AEC] = "handset-mic",
     [SND_DEVICE_IN_HANDSET_MIC_AEC_SB] = "handset-mic",
     [SND_DEVICE_IN_HANDSET_MIC_AEC_NN] = "handset-mic",
@@ -836,9 +839,9 @@ static struct audio_fluence_mmsecns_config fluence_mmsecns_table = {TOPOLOGY_ID_
 static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_NONE] = -1,
     [SND_DEVICE_OUT_HANDSET] = 7,
-    [SND_DEVICE_OUT_SPEAKER] = 14,
-    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_1] = 130,
-    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_2] = 130,
+    [SND_DEVICE_OUT_SPEAKER] = 15,
+    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_1] = 15,
+    [SND_DEVICE_OUT_SPEAKER_EXTERNAL_2] = 15,
     [SND_DEVICE_OUT_SPEAKER_WSA] = 135,
     [SND_DEVICE_OUT_SPEAKER_VBAT] = 14,
     [SND_DEVICE_OUT_SPEAKER_REVERSE] = 14,
@@ -858,14 +861,15 @@ static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_1] = 130,
     [SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_2] = 130,
     [SND_DEVICE_OUT_VOICE_HANDSET] = 7,
-    [SND_DEVICE_OUT_VOICE_SPEAKER] = 14,
+    [SND_DEVICE_OUT_VOICE_SPEAKER] = 15,
     [SND_DEVICE_OUT_VOICE_SPEAKER_STEREO] = 15,
     [SND_DEVICE_OUT_VOICE_SPEAKER_VBAT] = 14,
     [SND_DEVICE_OUT_VOICE_SPEAKER_2] = 14,
     [SND_DEVICE_OUT_VOICE_SPEAKER_WSA] = 135,
     [SND_DEVICE_OUT_VOICE_SPEAKER_2_WSA] = 135,
     [SND_DEVICE_OUT_VOICE_SPEAKER_2_VBAT] = 14,
-    [SND_DEVICE_OUT_VOICE_HAC_HANDSET] = 53,
+    [SND_DEVICE_OUT_VOICE_HAC] = 53, //plt 53 0x019B
+    [SND_DEVICE_OUT_VOICE_HAC_HANDSET] = 53,//plt 53 0x019B
     [SND_DEVICE_OUT_VOICE_HEADPHONES] = 10,
     [SND_DEVICE_OUT_VOICE_HEADSET] = 10,
     [SND_DEVICE_OUT_VOICE_LINE] = 10,
@@ -945,8 +949,8 @@ static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_OUT_BUS_RSE] = 60,
     [SND_DEVICE_OUT_CALL_PROXY] = 32,
     [SND_DEVICE_IN_HANDSET_MIC] = 4,
-    [SND_DEVICE_IN_HANDSET_MIC_SB] = 163,
-    [SND_DEVICE_IN_HANDSET_MIC_NN] = 183,
+    [SND_DEVICE_IN_HANDSET_MIC_SB] = 4,
+    [SND_DEVICE_IN_HANDSET_MIC_NN] = 4,
     [SND_DEVICE_IN_HANDSET_MIC_EXTERNAL] = 4,
     [SND_DEVICE_IN_HANDSET_MIC_AEC] = 106,
     [SND_DEVICE_IN_HANDSET_MIC_AEC_SB] = 164,
@@ -1150,6 +1154,7 @@ static struct name_to_index snd_device_name_index[SND_DEVICE_MAX] = {
     {TO_NAME_INDEX(SND_DEVICE_OUT_SPEAKER_BT_A2DP_AND_HAPTICS)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_SPEAKER_SAFE_BT_A2DP_AND_HAPTICS)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_HANDSET_TMUS)},
+    {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_HAC)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_HAC_HANDSET)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_TTY_FULL_HEADPHONES)},
     {TO_NAME_INDEX(SND_DEVICE_OUT_VOICE_TTY_FULL_HEADSET)},
@@ -1825,6 +1830,10 @@ static void update_codec_type_and_interface(struct platform_data * my_data,
                    sizeof("atoll-wcd937x-snd-card")) ||
          !strncmp(snd_card_name, "atoll-idp-snd-card",
                    sizeof("atoll-idp-snd-card")) ||
+         !strncmp(snd_card_name, "lito-lagoon-n10-snd-card",
+                   sizeof("lito-lagoon-n10-snd-card")) ||
+         !strncmp(snd_card_name, "lito-lagoon-fp4-snd-card",
+                   sizeof("lito-lagoon-n10-snd-card")) ||
          !strncmp(snd_card_name, "atoll-qrd-snd-card",
                    sizeof("atoll-qrd-snd-card")) ||
          !strncmp(snd_card_name, "bengal-idp-snd-card",
@@ -2386,6 +2395,7 @@ static void set_platform_defaults(struct platform_data * my_data)
     hw_interface_table[SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_1] = strdup("SLIMBUS_0_RX-and-SLIMBUS_6_RX");
     hw_interface_table[SND_DEVICE_OUT_SPEAKER_AND_HEADPHONES_EXTERNAL_2] = strdup("SLIMBUS_0_RX-and-SLIMBUS_6_RX");
     hw_interface_table[SND_DEVICE_OUT_VOICE_HANDSET] = strdup("SLIMBUS_0_RX");
+    hw_interface_table[SND_DEVICE_OUT_VOICE_HAC] = strdup("SLIMBUS_6_RX");
     hw_interface_table[SND_DEVICE_OUT_VOICE_HAC_HANDSET] = strdup("SLIMBUS_0_RX");
     hw_interface_table[SND_DEVICE_OUT_VOICE_SPEAKER] = strdup("SLIMBUS_0_RX");
     hw_interface_table[SND_DEVICE_OUT_VOICE_SPEAKER_STEREO] = strdup("SLIMBUS_0_RX");
@@ -3427,6 +3437,14 @@ void *platform_init(struct audio_device *adev)
                sizeof("qcs405-tdm-snd-card"))) {
         platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_TDM_NAME),
             my_data, PLATFORM);
+    } else if (!strncmp(snd_card_name, "lito-lagoon-n10-snd-card",
+               sizeof("lito-lagoon-n10-snd-card"))) {
+        platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_N10),
+		     my_data, PLATFORM);
+    } else if (!strncmp(snd_card_name, "lito-lagoon-fp4-snd-card",
+               sizeof("lito-lagoon-fp4-snd-card"))) {
+        platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_FP4),
+		     my_data, PLATFORM);
     } else if (my_data->is_internal_codec) {
         platform_info_init(get_xml_file_path(PLATFORM_INFO_XML_PATH_INTCODEC_NAME),
             my_data, PLATFORM);
@@ -3462,6 +3480,8 @@ void *platform_init(struct audio_device *adev)
         snprintf(mixer_xml_file, sizeof(mixer_xml_file), "%s_%s_%s.xml",
                          MIXER_XML_BASE_STRING, snd_split_handle->snd_card,
                          snd_split_handle->form_factor);
+        ALOGD("%s: need mixer file: %s", __func__, mixer_xml_file);
+
         if (!audio_extn_utils_resolve_config_file(mixer_xml_file)) {
             memset(mixer_xml_file, 0, sizeof(mixer_xml_file));
             snprintf(mixer_xml_file, sizeof(mixer_xml_file), "%s_%s.xml",
@@ -6631,9 +6651,12 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                     goto exit;
             }
         } else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_EARPIECE)) {
-            if(adev->voice.hac)
-                snd_device = SND_DEVICE_OUT_VOICE_HAC_HANDSET;
-            else if (is_operator_tmus())
+            if(adev->voice.hac){
+                if(adev->is_hac_from_MMI)
+                    snd_device = SND_DEVICE_OUT_VOICE_HAC;
+                else
+                    snd_device = SND_DEVICE_OUT_VOICE_HAC_HANDSET;
+            }else if (is_operator_tmus())
                 snd_device = SND_DEVICE_OUT_VOICE_HANDSET_TMUS;
             else if (audio_extn_should_use_handset_anc(channel_count))
                 snd_device = SND_DEVICE_OUT_ANC_HANDSET;
@@ -6713,8 +6736,24 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
           else {
             if (out->usecase == USECASE_AUDIO_PLAYBACK_WITH_HAPTICS)
                     snd_device = SND_DEVICE_OUT_SPEAKER_AND_HAPTICS;
-            else
-                    snd_device = SND_DEVICE_OUT_SPEAKER;
+            else{
+                    char value[PROPERTY_VALUE_MAX] = {0};
+                    if (!property_get("vendor.audio.mmi.id", value , "") && !atoi(value)) {
+                        snd_device = SND_DEVICE_OUT_SPEAKER;
+                    }else{
+                        int mmiID = atoi(value);
+                        if((10<mmiID && mmiID<15 ) || mmiID==41){
+                            snd_device = SND_DEVICE_OUT_HANDSET;
+                        }else if((14<mmiID && mmiID<19 )|| mmiID==43){
+                            snd_device = SND_DEVICE_OUT_SPEAKER_EXTERNAL_1;
+                        }else if((18<mmiID && mmiID<23)|| mmiID==42){
+                            snd_device = SND_DEVICE_OUT_SPEAKER_EXTERNAL_2;
+                        }else{
+                            snd_device = SND_DEVICE_OUT_SPEAKER;
+                        }
+                    }
+                    ALOGD("[%s] vendor.audio.mmi.id is set %d ",__func__,atoi(value));
+            }
           }
     } else if (is_sco_out_device_type(&devices)) {
         if (adev->swb_speech_mode != SPEECH_MODE_INVALID)
@@ -6754,9 +6793,12 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
             snd_device = SND_DEVICE_OUT_USB_HEADPHONES;
     } else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_EARPIECE)) {
         /*HAC support for voice-ish audio (eg visual voicemail)*/
-        if(adev->voice.hac)
-            snd_device = SND_DEVICE_OUT_VOICE_HAC_HANDSET;
-        else
+        if(adev->voice.hac){
+            if(adev->is_hac_from_MMI)
+                snd_device = SND_DEVICE_OUT_VOICE_HAC;
+            else
+                snd_device = SND_DEVICE_OUT_VOICE_HAC_HANDSET;
+        }else
             snd_device = SND_DEVICE_OUT_HANDSET;
     } else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_PROXY)) {
         channel_count = audio_extn_get_afe_proxy_channel_count();
@@ -6780,7 +6822,7 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
 {
     struct audio_device *adev = my_data->adev;
     snd_device_t snd_device = SND_DEVICE_NONE;
-
+    ALOGE("%s: voip call ecns set enabled default", __func__);
     if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
         if (my_data->fluence_in_spkr_mode) {
             if ((my_data->fluence_type & FLUENCE_QUAD_MIC) &&
@@ -6793,12 +6835,19 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
                        (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
                 if (my_data->fluence_mode == FLUENCE_BROADSIDE)
                     snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_BROADSIDE;
-                else
-                    snd_device = my_data->fluence_sb_enabled ?
-                                     SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_SB
-                                     : SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                else{
+                    if(in->enable_aec==false){
+                        ALOGE("%s:AEC off acdb_id=113", __func__);
+                        snd_device = SND_DEVICE_IN_SPEAKER_MIC_NS;
+                    }else{
+                        ALOGE("%s:AEC on acdb_id=114", __func__);
+                        snd_device = my_data->fluence_sb_enabled ?
+                                     SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
+                                     : SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    }
+                }
             }
-            adev->acdb_settings |= DMIC_FLAG;
+            //adev->acdb_settings |= DMIC_FLAG;
         } else
             snd_device = my_data->fluence_sb_enabled ?
                              SND_DEVICE_IN_SPEAKER_MIC_SB
@@ -6837,7 +6886,7 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
 {
     struct audio_device *adev = my_data->adev;
     snd_device_t snd_device = SND_DEVICE_NONE;
-
+    ALOGE("%s: voip call ecns set disabled default", __func__);
     if (in != NULL && in->enable_aec && in->enable_ns) {
         if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if (my_data->fluence_in_spkr_mode) {
@@ -6854,10 +6903,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
                         snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_BROADSIDE;
                     else
                         snd_device = my_data->fluence_sb_enabled ?
-                                         SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_SB
-                                         : SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                                         SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
+                                         : SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
                 }
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
             } else
                 snd_device = my_data->fluence_sb_enabled ?
                                  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS_SB
@@ -6904,10 +6953,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
                         snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_BROADSIDE;
                     else
                         snd_device = my_data->fluence_sb_enabled ?
-                                         SND_DEVICE_IN_SPEAKER_DMIC_AEC_SB
-                                         : SND_DEVICE_IN_SPEAKER_DMIC_AEC;
+                                         SND_DEVICE_IN_SPEAKER_MIC_AEC_SB
+                                         : SND_DEVICE_IN_SPEAKER_MIC_AEC;
                 }
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
             } else
                 snd_device = my_data->fluence_sb_enabled ?
                                  SND_DEVICE_IN_SPEAKER_MIC_AEC_SB
@@ -6949,10 +6998,10 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_disabled(struct platform_
                         snd_device = SND_DEVICE_IN_SPEAKER_DMIC_NS_BROADSIDE;
                     else
                         snd_device = my_data->fluence_sb_enabled ?
-                                         SND_DEVICE_IN_SPEAKER_DMIC_NS_SB
-                                         : SND_DEVICE_IN_SPEAKER_DMIC_NS;
+                                         SND_DEVICE_IN_SPEAKER_MIC_NS_SB
+                                         : SND_DEVICE_IN_SPEAKER_MIC_NS;
                 }
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
             } else
                 snd_device = my_data->fluence_sb_enabled ?
                                  SND_DEVICE_IN_SPEAKER_MIC_NS_SB
@@ -7174,13 +7223,13 @@ snd_device_t platform_get_input_snd_device(void *platform,
                     adev->acdb_settings |= TMIC_FLAG;
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_TMIC;
                 } else {
-                    adev->acdb_settings |= DMIC_FLAG;
+                    //adev->acdb_settings |= DMIC_FLAG;
                     if (my_data->fluence_mode == FLUENCE_BROADSIDE)
                        snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC_BROADSIDE;
                     else
                        snd_device = my_data->fluence_sb_enabled ?
                                         SND_DEVICE_IN_VOICE_SPEAKER_DMIC_SB
-                                        : SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
+                                        : SND_DEVICE_IN_VOICE_SPEAKER_MIC;
                 }
                 if (audio_extn_hfp_is_active(adev))
                     platform_set_echo_reference(adev, true, out_devices);
@@ -7205,11 +7254,11 @@ snd_device_t platform_get_input_snd_device(void *platform,
             if (audio_extn_usb_is_capture_supported()) {
                 snd_device = SND_DEVICE_IN_VOICE_USB_HEADSET_MIC;
             } else if (my_data->fluence_in_voice_call && my_data->fluence_in_spkr_mode) {
-                if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
-                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
-                } else {
+                //if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
+                //    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
+                //} else {
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC;
-                }
+                //}
             } else {
                 snd_device = SND_DEVICE_IN_HANDSET_MIC;
             }
@@ -7312,7 +7361,8 @@ snd_device_t platform_get_input_snd_device(void *platform,
                           snd_device = SND_DEVICE_IN_UNPROCESSED_MIC;
                }
            }
-       }
+        }
+        snd_device = SND_DEVICE_IN_HANDSET_DMIC_STEREO;//used for fp4
     }  else if (source == AUDIO_SOURCE_VOICE_RECOGNITION) {
         if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BUILTIN_MIC)) {
             if (my_data->fluence_in_voice_rec && channel_count == 1) {
@@ -7340,11 +7390,11 @@ snd_device_t platform_get_input_snd_device(void *platform,
                        (channel_mask == AUDIO_CHANNEL_IN_STEREO)) &&
                        (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
                 snd_device = SND_DEVICE_IN_VOICE_REC_DMIC_STEREO;
-            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) &&
-                       (my_data->source_mic_type & SOURCE_THREE_MIC)) {
+            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) /*&&
+                       (my_data->source_mic_type & SOURCE_THREE_MIC)*/) {
                 snd_device = SND_DEVICE_IN_THREE_MIC;
-            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
-                       (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
+            } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) /*&&
+                       (my_data->source_mic_type & SOURCE_QUAD_MIC)*/) {
                 snd_device = SND_DEVICE_IN_QUAD_MIC;
             }
             if (snd_device == SND_DEVICE_NONE) {
@@ -7372,11 +7422,11 @@ snd_device_t platform_get_input_snd_device(void *platform,
                  (channel_mask == AUDIO_CHANNEL_IN_STEREO)) &&
                  (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_STEREO_MIC;
-             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) &&
-                 (my_data->source_mic_type & SOURCE_THREE_MIC)) {
+             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_3) /*&&
+                 (my_data->source_mic_type & SOURCE_THREE_MIC)*/) {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_THREE_MIC;
-             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) &&
-                 (my_data->source_mic_type & SOURCE_QUAD_MIC)) {
+             } else if (((int)channel_mask == (int)AUDIO_CHANNEL_INDEX_MASK_4) /*&&
+                 (my_data->source_mic_type & SOURCE_QUAD_MIC)*/) {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_QUAD_MIC;
              } else {
                  snd_device = SND_DEVICE_IN_UNPROCESSED_MIC;
@@ -7472,10 +7522,30 @@ snd_device_t platform_get_input_snd_device(void *platform,
             else if ((my_data->fluence_type & (FLUENCE_DUAL_MIC | FLUENCE_TRI_MIC | FLUENCE_QUAD_MIC)) &&
                     (channel_count == 2) && (my_data->source_mic_type & SOURCE_DUAL_MIC))
                 snd_device = SND_DEVICE_IN_HANDSET_DMIC_STEREO;
-            else
-                snd_device = my_data->fluence_sb_enabled ? SND_DEVICE_IN_HANDSET_MIC_SB
-                                 : (my_data->fluence_nn_enabled? SND_DEVICE_IN_HANDSET_MIC_NN
-                                 : SND_DEVICE_IN_HANDSET_MIC);
+            else{
+                char value[PROPERTY_VALUE_MAX] = {0};
+                if (!property_get("vendor.audio.mmi.id", value , "") && !atoi(value)) {
+                    snd_device = my_data->fluence_sb_enabled ? SND_DEVICE_IN_HANDSET_MIC_SB
+                                              : (my_data->fluence_nn_enabled? SND_DEVICE_IN_HANDSET_MIC_NN
+                                              : SND_DEVICE_IN_HANDSET_MIC);
+                }else{
+                    int mmiID = atoi(value);
+                    if(mmiID==11 || mmiID==15 || mmiID==19 || mmiID==31){
+                        snd_device = SND_DEVICE_IN_HANDSET_MIC;
+                    }else if(mmiID==12 || mmiID==16 || mmiID==20 || mmiID==32){
+                        snd_device = SND_DEVICE_IN_HANDSET_MIC_SB;
+                    }else if(mmiID==13 || mmiID==17 || mmiID==21 || mmiID==33){
+                        snd_device = SND_DEVICE_IN_HANDSET_MIC_NN;
+                    }else if(mmiID==14 || mmiID==18 || mmiID==22 || mmiID==34){
+                        snd_device = SND_DEVICE_IN_HANDSET_MIC_EXTERNAL;
+                    }else{
+                        snd_device = my_data->fluence_sb_enabled ? SND_DEVICE_IN_HANDSET_MIC_SB
+                                               : (my_data->fluence_nn_enabled? SND_DEVICE_IN_HANDSET_MIC_NN
+                                               : SND_DEVICE_IN_HANDSET_MIC);
+                    }
+                }
+                ALOGE("[%s] vendor.audio.mmi.id is set %d ",__func__,atoi(value));
+            }
         } else if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if ((my_data->source_mic_type & SOURCE_DUAL_MIC) &&
                     channel_count == 2)

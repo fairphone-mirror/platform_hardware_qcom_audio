@@ -37,7 +37,7 @@
 
 #define LOG_TAG "audio_hw_primary"
 #define ATRACE_TAG (ATRACE_TAG_AUDIO|ATRACE_TAG_HAL)
-/*#define LOG_NDEBUG 0*/
+#define LOG_NDEBUG 0
 /*#define VERY_VERY_VERBOSE_LOGGING*/
 #ifdef VERY_VERY_VERBOSE_LOGGING
 #define ALOGVV ALOGV
@@ -1465,6 +1465,10 @@ int enable_snd_device(struct audio_device *adev,
         audio_extn_dev_arbi_acquire(snd_device);
         audio_route_apply_and_update_path(adev->audio_route, device_name);
 
+#ifdef AWINIC_SMARTPA_ENABLE
+        audio_extn_aw882xx_start_feedback(adev, snd_device);
+#endif
+
         if (SND_DEVICE_OUT_HEADPHONES == snd_device &&
             !adev->native_playback_enabled &&
             audio_is_true_native_stream_active(adev)) {
@@ -1534,6 +1538,9 @@ int disable_snd_device(struct audio_device *adev,
             }
             platform_set_speaker_gain_in_combo(adev, snd_device, false);
         } else {
+#ifdef AWINIC_SMARTPA_ENABLE
+            audio_extn_aw882xx_stop_feedback(adev, snd_device);
+#endif
             audio_route_reset_and_update_path(adev->audio_route, device_name);
         }
 
@@ -7391,6 +7398,7 @@ static int add_remove_audio_effect(const struct audio_stream *stream,
                 select_devices(in->dev, in->usecase);
         }
     }
+
 exit:
     pthread_mutex_unlock(&in->dev->lock);
     pthread_mutex_unlock(&in->lock);
@@ -7915,7 +7923,14 @@ int adev_open_output_stream(struct audio_hw_device *dev,
         }
         ALOGV("%s: car_audio_stream %x", __func__, out->car_audio_stream);
     }
-
+    bool mmitest = false;
+    char value[PROPERTY_VALUE_MAX];
+    property_get("vendor.audio.mmi.id", value, "0");
+    ALOGD("vendor.audio.mmi.id = %d",atoi(value));
+    if (atoi(value) == 100)  {
+        ALOGE("vendor.audio.mmi.id==100, not used compress offload");
+        mmitest = true;
+    }
     /* Check for VOIP usecase */
     if (is_voip_rx) {
         if (!voice_extn_is_compress_voip_supported()) {
@@ -7971,8 +7986,8 @@ int adev_open_output_stream(struct audio_hw_device *dev,
         out->config.period_size = HDMI_MULTI_PERIOD_BYTES / (out->config.channels *
                                                          audio_bytes_per_sample(config->format));
         out->config.format = pcm_format_from_audio_format(out->format);
-    } else if ((out->flags & AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD) ||
-               (out->flags == AUDIO_OUTPUT_FLAG_DIRECT)) {
+    } else if ((mmitest == false)&&((out->flags & AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD) ||
+               (out->flags == AUDIO_OUTPUT_FLAG_DIRECT))) {
         pthread_mutex_lock(&adev->lock);
         bool offline = (adev->card_status == CARD_STATUS_OFFLINE);
         pthread_mutex_unlock(&adev->lock);
@@ -8377,22 +8392,32 @@ int adev_open_output_stream(struct audio_hw_device *dev,
 
         channels = audio_channel_count_from_out_mask(out->channel_mask);
 
+        char value[PROPERTY_VALUE_MAX] = {0};
+        bool mmihandsetOn = false;
+        if (!property_get("vendor.audio.mmi.id", value , "") && !atoi(value)) {
+            ALOGD("[%s]plt vendor.audio.mmi.id is set %d ",__func__,atoi(value));
+        }else{
+            if(atoi(value) == 41){
+                mmihandsetOn = true;
+            }
+        }
+
         if (out->flags & AUDIO_OUTPUT_FLAG_INTERACTIVE) {
             out->usecase = get_interactive_usecase(adev);
             out->config = pcm_config_low_latency;
-        } else if (out->flags & AUDIO_OUTPUT_FLAG_RAW) {
+        } /*else if (out->flags & AUDIO_OUTPUT_FLAG_RAW) {
             out->usecase = USECASE_AUDIO_PLAYBACK_ULL;
             out->realtime = may_use_noirq_mode(adev, USECASE_AUDIO_PLAYBACK_ULL,
                                                out->flags);
             out->config = out->realtime ? pcm_config_rt : pcm_config_low_latency;
-        } else if (out->flags & AUDIO_OUTPUT_FLAG_MMAP_NOIRQ) {
+        } */else if (out->flags & AUDIO_OUTPUT_FLAG_MMAP_NOIRQ) {
             out->usecase = USECASE_AUDIO_PLAYBACK_MMAP;
             out->config = pcm_config_mmap_playback;
             out->stream.start = out_start;
             out->stream.stop = out_stop;
             out->stream.create_mmap_buffer = out_create_mmap_buffer;
             out->stream.get_mmap_position = out_get_mmap_position;
-        } else if (out->flags & AUDIO_OUTPUT_FLAG_FAST) {
+        } else if ((out->flags & AUDIO_OUTPUT_FLAG_FAST)||(mmihandsetOn == true)||(out->flags & AUDIO_OUTPUT_FLAG_RAW)) {
             out->usecase = USECASE_AUDIO_PLAYBACK_LOW_LATENCY;
             out->hal_output_suspend_supported =
                 property_get_bool("vendor.audio.hal.output.suspend.supported", false);
@@ -8960,6 +8985,27 @@ static int adev_set_parameters(struct audio_hw_device *dev, const char *kvpairs)
         }
     }
 
+    ret = str_parms_get_str(parms, "HAC_FROM_MMI", value, sizeof(value));
+    if (ret >= 0) {
+       bool hac_from_mmi= false;
+       // Validate parameter value
+       if (!strncmp("TRUE", value, sizeof("TRUE"))) {
+          hac_from_mmi = true;
+       } else if (!strncmp("FALSE", value, sizeof("FALSE"))) {
+          hac_from_mmi = false;
+       } else {
+          ALOGE("%s: Unexpected HAC_FROM_MMI value of %s", __func__, value);
+          status = -EINVAL;
+       }
+       if (status == 0) {
+          if (adev->is_hac_from_MMI != hac_from_mmi) {
+             // Updated stored value
+             adev->is_hac_from_MMI = hac_from_mmi;
+             ALOGE("%s: Setting HAC_FROM_MMI value to %d", __func__, hac_from_mmi);
+          }
+       }
+    }
+
     //handle vr audio setparam
     ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_VR_AUDIO_MODE,
         value, sizeof(value));
@@ -9131,6 +9177,15 @@ static int adev_set_mode(struct audio_hw_device *dev, audio_mode_t mode)
         ALOGD("%s: mode %d , prev_mode %d \n", __func__, mode , adev->mode);
         adev->prev_mode = adev->mode; /* prev_mode is kept to handle voip concurrency*/
         adev->mode = mode;
+
+        //[BUG]-Add-begin by jie.zhang 2022-03-17 [FP4-3579]Wifi Reduce SAR
+        if (mode == AUDIO_MODE_IN_CALL) {
+            property_set("vendor.sys.rf.sar.status", "0");
+        } else if (mode == AUDIO_MODE_NORMAL) {
+            property_set("vendor.sys.rf.sar.status", "1");
+        }
+        //[BUG]-Add-end by jie.zhang
+
         if (mode == AUDIO_MODE_CALL_SCREEN) {
             adev->current_call_output = adev->primary_output;
             voice_start_call(adev);
