@@ -1718,21 +1718,21 @@
         <path name="compress-voip-call"/>
     </path>
     <path name="voicemmode1-call">
-        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_TX"/>
+        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_RX"/>
         <ctl name="QUIN_MI2S_RX Channels" value="Two"/>
         <ctl name="QUIN_MI2S_TX Channels" value="two"/>
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="1"/>
         <ctl name="VoiceMMode1_Tx Mixer TX_CDC_DMA_TX_3_MMode1" value="1"/>
     </path>
     <path name="voicemmode1-call speaker">
-        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_TX"/>
+        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_RX"/>
         <ctl name="QUIN_MI2S_RX Channels" value="Two"/>
         <ctl name="QUIN_MI2S_TX Channels" value="two"/>
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="1"/>
         <ctl name="VoiceMMode1_Tx Mixer TX_CDC_DMA_TX_3_MMode1" value="1"/>
     </path>
     <path name="voicemmode1-call voice-speaker">
-        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_TX"/>
+        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_RX"/>
         <ctl name="QUIN_MI2S_RX Channels" value="Two"/>
         <ctl name="QUIN_MI2S_TX Channels" value="two"/>
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="1"/>
@@ -1802,17 +1802,17 @@
         <path name="voicemmode1-call"/>
     </path>
     <path name="voicemmode2-call">
-        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_TX"/>
+        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_RX"/>
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode2" value="1"/>
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
     </path>
     <path name="voicemmode2-call speaker">
-        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_TX"/>
+        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_RX"/>
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode2" value="1"/>
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
     </path>
     <path name="voicemmode2-call voice-speaker">
-        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_TX"/>
+        <ctl name="VOC_EXT_EC MUX" value="QUIN_MI2S_RX"/>
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode2" value="1"/>
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
     </path>
@@ -2106,21 +2106,16 @@
         <ctl name="ADC3 MUX" value="INP4"/>
         <ctl name="HDR34 MUX" value="NO_HDR34"/>
     </path>
-
     <path name="haptics">
         <ctl name="SWR DAC_Port Switch" value="1"/>
     </path>
-    <path name="speaker-mono-2">
-        <ctl name="QUIN_MI2S_RX Channels" value="Two"/>
-        <ctl name="aw_dev_0_prof" value="Music"/>
-        <ctl name="aw_dev_0_switch" value="Enable"/>
-        <ctl name="aw_dev_1_prof" value="Music"/>
-        <ctl name="aw_dev_1_switch" value="Enable"/>
-    </path>
     <path name="speaker-mono">
-        <ctl name="QUIN_MI2S_RX Channels" value="Two"/>
+        <ctl name="QUIN_MI2S_RX Channels" value="One"/>
         <ctl name="aw_dev_0_prof" value="Music"/>
         <ctl name="aw_dev_0_switch" value="Enable"/>
+    </path>
+    <path name="speaker-mono-2">
+        <ctl name="QUIN_MI2S_RX Channels" value="One"/>
         <ctl name="aw_dev_1_prof" value="Music"/>
         <ctl name="aw_dev_1_switch" value="Enable"/>
     </path>
@@ -2262,6 +2257,13 @@
         <ctl name="AUX_RDAC Switch" value="1"/>
         <ctl name="HAC_PA Switch" value="1"/>
     </path>
+    <path name="hac-handset">
+        <ctl name="RX_CDC_DMA_RX_1 Channels" value="One"/>
+        <ctl name="RX_MACRO RX2 MUX" value="AIF2_PB"/>
+        <ctl name="RX INT2_1 MIX1 INP0" value="RX2"/>
+        <ctl name="AUX_RDAC Switch" value="1"/>
+        <ctl name="HAC_PA Switch" value="1"/>
+    </path>
     <path name="voice-handset">
         <path name="handset"/>
     </path>
@@ -2275,7 +2277,7 @@
         <path name="handset"/>
     </path>
     <path name="voice-speaker">
-        <path name="speaker-mono"/>
+        <path name="speaker-mono-2"/>
     </path>
     <path name="voice-speaker-stereo">
         <path name="speaker"/>
@@ -2414,31 +2416,26 @@
         <path name="amic1"/>
         <path name="amic3"/>
     </path>
-    <path name="speaker-dmic-endfire">
+    <path name="speaker-dmic">
         <ctl name="TX_CDC_DMA_TX_3 Channels" value="Two"/>
-        <path name="amic1"/>
-        <path name="amic3"/>
+        <ctl name="TX DEC2 MUX" value="SWR_MIC"/>
+        <ctl name="TX SMIC MUX0" value="SWR_MIC4"/>
+        <ctl name="TX_AIF1_CAP Mixer DEC2" value="1"/>
+        <ctl name="ADC3 ChMap" value="SWRM_TX2_CH1"/>
+        <ctl name="ADC3_MIXER Switch" value="1"/>
+        <ctl name="ADC3 MUX" value="INP4"/>
+        <ctl name="HDR34 MUX" value="NO_HDR34"/>
+        <ctl name="TX DEC0 MUX" value="SWR_MIC"/>
+        <ctl name="TX SMIC MUX1" value="SWR_MIC0"/>
+        <ctl name="TX_AIF1_CAP Mixer DEC0" value="1"/>
+        <ctl name="ADC1 ChMap" value="SWRM_TX1_CH1"/>
+        <ctl name="ADC1_MIXER Switch" value="1"/>
+    </path>
+    <path name="speaker-dmic-endfire">
+        <path name="speaker-dmic"/>
     </path>
     <path name="speaker-stereo-dmic-ef">
-        <ctl name="TX_CDC_DMA_TX_3 Channels" value="Two"/>
-        <path name="amic1"/>
-        <path name="amic3"/>
-    </path>
-    <path name="vocera-dmic-ef">
-        <ctl name="TX_CDC_DMA_TX_3 Channels" value="Two"/>
-        <ctl name="TX DEC1 MUX" value="SWR_MIC"/>
-        <ctl name="TX SMIC MUX1" value="SWR_MIC1"/>
-        <ctl name="TX_AIF1_CAP Mixer DEC1" value="1"/>
-        <ctl name="ADC2 ChMap" value="SWRM_TX1_CH2"/>
-        <ctl name="ADC2_MIXER Switch" value="1"/>
-        <ctl name="ADC2 MUX" value="INP3"/>
-        <ctl name="HDR12 MUX" value="NO_HDR12"/>
-        <ctl name="TX DEC3 MUX" value="SWR_MIC"/>
-        <ctl name="TX SMIC MUX0" value="SWR_MIC5"/>
-        <ctl name="TX_AIF1_CAP Mixer DEC3" value="1"/>
-        <ctl name="ADC4 ChMap" value="SWRM_TX2_CH2"/>
-        <ctl name="ADC4_MIXER Switch" value="1"/>
-        <ctl name="ADC4 MUX" value="INP5"/>
+        <path name="speaker-dmic"/>
     </path>
     <path name="voice-dmic-ef-tmus">
         <path name="dmic-endfire"/>
@@ -3113,6 +3110,10 @@
         <ctl name="RX_CDC_DMA_RX_1_Voice Mixer VoiceMMode1" value="1"/>
         <ctl name="VoiceMMode1_Tx Mixer TX_CDC_DMA_TX_3_MMode1" value="1"/>
     </path>
+    <path name="voicemmode1-call hac-handset">
+        <ctl name="RX_CDC_DMA_RX_1_Voice Mixer VoiceMMode1" value="1"/>
+        <ctl name="VoiceMMode1_Tx Mixer TX_CDC_DMA_TX_3_MMode1" value="1"/>
+    </path>
     <path name="voicemmode2-call handset">
         <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode2" value="1"/>
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
@@ -3122,6 +3123,10 @@
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
     </path>
     <path name="voicemmode2-call voice-hac-handset">
+        <ctl name="RX_CDC_DMA_RX_1_Voice Mixer VoiceMMode2" value="1"/>
+        <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
+    </path>
+    <path name="voicemmode2-call hac-handset">
         <ctl name="RX_CDC_DMA_RX_1_Voice Mixer VoiceMMode2" value="1"/>
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1"/>
     </path>
