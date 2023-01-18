@@ -6869,7 +6869,7 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                         hw_info_use_mono_spkr_for_qmic(my_data->hw_info))
                          snd_device = SND_DEVICE_OUT_VOICE_SPEAKER;
                     else if (my_data->voice_speaker_stereo)
-                        snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
+                        snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;//SND_DEVICE_OUT_VOICE_SPEAKER_STEREO; //plt HW ask to speaker2
                     else if (adev->enable_hfp)
                         snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_HFP;
                     else {
@@ -7448,25 +7448,21 @@ snd_device_t platform_get_input_snd_device(void *platform,
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_TMIC;
                 } else {
                     adev->acdb_settings |= DMIC_FLAG;
-                    if (my_data->fluence_mode == FLUENCE_BROADSIDE)
-                       snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC_BROADSIDE;
-                    else
-                       snd_device = my_data->fluence_sb_enabled ?
-                                        SND_DEVICE_IN_VOICE_SPEAKER_DMIC_SB
-                                        : SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
+                    //if (my_data->fluence_mode == FLUENCE_BROADSIDE)
+                    //   snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC_BROADSIDE;
+                    //else
+                       snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
                 }
                 if (audio_extn_hfp_is_active(adev))
                     platform_set_echo_reference(adev, true, out_devices);
             } else {
                 if (adev->enable_hfp) {
-                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC_HFP;
+                    adev->acdb_settings |= DMIC_FLAG;
+                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
                     platform_set_echo_reference(adev, true, out_devices);
                 } else {
-                    snd_device = my_data->fluence_sb_enabled ?
-                                     SND_DEVICE_IN_VOICE_SPEAKER_MIC_SB
-                                     : (my_data->fluence_nn_enabled ?
-                                         SND_DEVICE_IN_VOICE_SPEAKER_MIC_NN
-                                         : SND_DEVICE_IN_VOICE_SPEAKER_MIC);
+                    adev->acdb_settings |= DMIC_FLAG;
+                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
                     if (audio_extn_hfp_is_active(adev))
                         platform_set_echo_reference(adev, true, out_devices);
                 }
@@ -7478,11 +7474,12 @@ snd_device_t platform_get_input_snd_device(void *platform,
             if (audio_extn_usb_is_capture_supported()) {
                 snd_device = SND_DEVICE_IN_VOICE_USB_HEADSET_MIC;
             } else if (my_data->fluence_in_voice_call && my_data->fluence_in_spkr_mode) {
-                if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
-                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
-                } else {
-                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC;
-                }
+                adev->acdb_settings |= DMIC_FLAG;
+                //if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
+                //    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
+                //} else {
+                snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;//SND_DEVICE_IN_VOICE_SPEAKER_MIC;
+                //}
             } else {
                 snd_device = SND_DEVICE_IN_HANDSET_MIC;
             }
@@ -7583,7 +7580,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
                     (channel_count == 2))
                     snd_device = SND_DEVICE_IN_HANDSET_DMIC_STEREO;
                 else
-                    snd_device = SND_DEVICE_IN_CAMCORDER_MIC;
+                    snd_device = SND_DEVICE_IN_HANDSET_MIC;
             }
             /*
              * for other bit widths

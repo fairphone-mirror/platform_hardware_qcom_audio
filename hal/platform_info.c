@@ -1649,7 +1649,7 @@ int platform_info_init(const char *filename, void *platform, caller_t caller_typ
     else
         strlcpy(platform_info_file_name, filename, MIXER_PATH_MAX_LENGTH);
 
-    ALOGV("%s: platform info file name is %s", __func__,
+    ALOGD("%s: platform info file name is %s", __func__,
           platform_info_file_name);
 
     file = fopen(platform_info_file_name, "r");
