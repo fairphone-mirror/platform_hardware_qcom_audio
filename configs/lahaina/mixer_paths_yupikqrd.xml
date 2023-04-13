@@ -475,6 +475,14 @@
     <ctl name="MultiMedia16 Mixer SEC_MI2S_TX" value="0"/>
     <ctl name="SEC MI2S LOOPBACK Volume" value="0"/>
     <ctl name="QUIN_MI2S_RX Port Mixer SEC_MI2S_TX" value="0"/>
+    <path name="amic5">
+        <ctl name="TX DEC1 MUX" value="SWR_MIC"/>
+        <ctl name="TX SMIC MUX1" value="SWR_MIC5"/>
+        <ctl name="TX_AIF1_CAP Mixer DEC1" value="1"/>
+        <ctl name="ADC4 ChMap" value="SWRM_TX2_CH2"/>
+        <ctl name="ADC4_MIXER Switch" value="1"/>
+        <ctl name="ADC4 MUX" value="INP5"/>
+    </path>
     <path name="gsm-mode">
         <ctl name="GSM mode Enable" value="ON"/>
     </path>
