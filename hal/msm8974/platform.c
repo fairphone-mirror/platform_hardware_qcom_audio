@@ -1673,7 +1673,8 @@ bool is_operator_tmus()
     case 310210:
     case 310200:
     case 310160:
-        return true;
+    /* return true;
+	remove by FP4S-924*/
     default:
         return false;
     }
