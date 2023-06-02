@@ -7202,12 +7202,13 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
                                         : SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS);
             }
             adev->acdb_settings |= DMIC_FLAG;
-        } else
-            snd_device = my_data->fluence_sb_enabled ?
-                             SND_DEVICE_IN_SPEAKER_MIC_SB
-                             : (my_data->fluence_nn_enabled ?
-                                 SND_DEVICE_IN_SPEAKER_MIC_NN
-                                 : SND_DEVICE_IN_SPEAKER_MIC);
+        } else {
+            if (in != NULL && in->enable_aec && in->enable_ns) {
+                snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+            } else {
+                snd_device =  SND_DEVICE_IN_SPEAKER_MIC_NS;
+            }
+        }
     } else if (compare_device_type(in_devices, AUDIO_DEVICE_IN_BUILTIN_MIC)) {
         if ((my_data->fluence_type & FLUENCE_TRI_MIC) &&
             (my_data->source_mic_type & SOURCE_THREE_MIC)) {
@@ -7609,8 +7610,9 @@ snd_device_t platform_get_input_snd_device(void *platform,
                     snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
                     platform_set_echo_reference(adev, true, out_devices);
                 } else {
-                    adev->acdb_settings |= DMIC_FLAG;
-                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
+                    //adev->acdb_settings |= DMIC_FLAG;
+                    //snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
+                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC_NN;
                     if (audio_extn_hfp_is_active(adev))
                         platform_set_echo_reference(adev, true, out_devices);
                 }
@@ -7622,11 +7624,12 @@ snd_device_t platform_get_input_snd_device(void *platform,
             if (audio_extn_usb_is_capture_supported()) {
                 snd_device = SND_DEVICE_IN_VOICE_USB_HEADSET_MIC;
             } else if (my_data->fluence_in_voice_call && my_data->fluence_in_spkr_mode) {
-                adev->acdb_settings |= DMIC_FLAG;
+                //adev->acdb_settings |= DMIC_FLAG;
                 //if (my_data->source_mic_type & SOURCE_DUAL_MIC) {
+                //    adev->acdb_settings |= DMIC_FLAG;
                 //    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;
                 //} else {
-                snd_device = SND_DEVICE_IN_VOICE_SPEAKER_DMIC;//SND_DEVICE_IN_VOICE_SPEAKER_MIC;
+                    snd_device = SND_DEVICE_IN_VOICE_SPEAKER_MIC_NN;
                 //}
             } else {
                 snd_device = SND_DEVICE_IN_HANDSET_MIC;
@@ -7913,7 +7916,7 @@ snd_device_t platform_get_input_snd_device(void *platform,
             /*if ((in && (audio_extn_ssr_get_stream() == in)) ||
                 ((my_data->source_mic_type & SOURCE_QUAD_MIC) &&
                  channel_mask == AUDIO_CHANNEL_INDEX_MASK_4))
-                snd_device = SND_DEVICE_IN_QUAD_MIC;//plt
+                snd_device = SND_DEVICE_IN_QUAD_MIC;
             else */
             if ((my_data->source_mic_type & SOURCE_THREE_MIC) &&
                        channel_mask == AUDIO_CHANNEL_INDEX_MASK_3)
