@@ -2330,11 +2330,11 @@
     </path>
     <path name="speaker-mic">
         <ctl name="TX_CDC_DMA_TX_3 Channels" value="One"/>
-        <path name="amic3"/>
+        <path name="amic4"/>
     </path>
     <path name="voice-speaker-mic">
         <ctl name="TX_CDC_DMA_TX_3 Channels" value="One"/>
-        <path name="amic3"/>
+        <path name="amic4"/>
     </path>
     <path name="voice-headphones">
         <path name="headphones"/>
@@ -3605,7 +3605,7 @@
         <ctl name="EC Reference Channels" value="One"/>
     </path>
     <path name="speaker-mic-liquid">
-        <path name="amic3"/>
+        <path name="amic4"/>
     </path>
     <path name="voice-speaker-protected">
         <path name="speaker-mono"/>
