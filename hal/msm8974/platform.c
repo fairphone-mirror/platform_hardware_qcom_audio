@@ -152,6 +152,7 @@
 #define AUDIO_PARAMETER_KEY_AUD_CALDATA   "cal_data"
 #define AUDIO_PARAMETER_KEY_AUD_CALRESULT "cal_result"
 #define AUDIO_PARAMETER_KEY_EC_CAR_STATE  "ec_car_state"
+#define AUDIO_PARAMETER_KEY_VOIP_APP_TYPE "voip_app_type"
 
 #define AUDIO_PARAMETER_KEY_MONO_SPEAKER "mono_speaker"
 
@@ -235,6 +236,20 @@ char dsp_only_decoders_mime[][MAX_MIME_TYPE_LENGTH] = {
 enum {
     VOICE_FEATURE_SET_DEFAULT,
     VOICE_FEATURE_SET_VOLUME_BOOST
+};
+
+enum {
+    VOIP_APP_TYPE_NONE,
+    VOIP_APP_TYPE_WECHAT,
+    VOIP_APP_TYPE_WHATSAPP,
+    VOIP_APP_TYPE_ZOOM,
+    VOIP_APP_TYPE_TEAMS,
+    VOIP_APP_TYPE_SKYPE,
+    VOIP_APP_TYPE_LINE,
+    VOIP_APP_TYPE_FACEBOOK,
+    VOIP_APP_TYPE_TELEGRAM,
+    VOIP_APP_TYPE_SIGNAL,
+    VOIP_APP_TYPE_MEET
 };
 
 struct audio_block_header
@@ -403,6 +418,7 @@ struct platform_data {
     struct listnode custom_mtmx_in_params_list;
     struct power_mode_cfg power_mode_cfg[SND_DEVICE_MAX];
     struct island_cfg island_cfg[SND_DEVICE_MAX];
+    int voip_app_type;
 };
 
 struct  spkr_device_chmap {
@@ -6949,9 +6965,41 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                     if (my_data->fluence_type & FLUENCE_QUAD_MIC &&
                         hw_info_use_mono_spkr_for_qmic(my_data->hw_info))
                          snd_device = SND_DEVICE_OUT_VOICE_SPEAKER;
-                    else if (my_data->voice_speaker_stereo)
-                        snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;//SND_DEVICE_OUT_VOICE_SPEAKER_STEREO; //plt HW ask to speaker2
-                    else if (adev->enable_hfp)
+                    else if (my_data->voice_speaker_stereo){
+                        //snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;//SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
+                        ALOGD("%s:plt voipcall SND_DEVICE_OUT_VOICE_SPEAKER_2 my_data->voip_app_type: %d", __func__, my_data->voip_app_type);
+                        if (my_data->voip_app_type == VOIP_APP_TYPE_WHATSAPP) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_ZOOM) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_TEAMS) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_SKYPE) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_LINE) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_FACEBOOK) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_TELEGRAM) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_SIGNAL) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else if (my_data->voip_app_type == VOIP_APP_TYPE_MEET) {
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        } else {//VOIP_APP_TYPE_WECHAT
+                            snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_2;
+                            acdb_device_table[snd_device] = 15;
+                        }
+                    }else if (adev->enable_hfp)
                         snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_HFP;
                     else {
                         if (my_data->mono_speaker == SPKR_1)
@@ -6992,8 +7040,41 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                 snd_device = SND_DEVICE_OUT_VOICE_HANDSET_TMUS;
             else if (audio_extn_should_use_handset_anc(channel_count))
                 snd_device = SND_DEVICE_OUT_ANC_HANDSET;
-            else
-                snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+            else{
+                //snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                ALOGD("%s:plt voipcall SND_DEVICE_OUT_VOICE_HANDSET my_data->voip_app_type: %d", __func__, my_data->voip_app_type);
+                if (my_data->voip_app_type == VOIP_APP_TYPE_WHATSAPP) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_ZOOM) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_TEAMS) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_SKYPE) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_LINE) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_FACEBOOK) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_TELEGRAM) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_SIGNAL) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_MEET) {
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                } else {//VOIP_APP_TYPE_WECHAT
+                    snd_device = SND_DEVICE_OUT_VOICE_HANDSET;
+                    acdb_device_table[snd_device] = 7;
+                }
+            }
         } else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_TELEPHONY_TX)) {
             snd_device = SND_DEVICE_OUT_VOICE_TX;
         } else if (compare_device_type(&devices, AUDIO_DEVICE_OUT_HEARING_AID)) {
@@ -7143,15 +7224,68 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
                        (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
                 if (my_data->fluence_mode == FLUENCE_BROADSIDE)
                     snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_BROADSIDE;
-                else
+                else{
                     snd_device = my_data->fluence_sb_enabled ?
                                      SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS_SB
                                      : SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                    /*ALOGD("%s:plt voipcall SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS my_data->voip_app_type: %d", __func__, my_data->voip_app_type);
+                    if (my_data->voip_app_type == VOIP_APP_TYPE_ZOOM) {
+                        snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                        acdb_device_table[snd_device] = 49;
+                    } else if (my_data->voip_app_type == VOIP_APP_TYPE_WHATSAPP) {
+                        snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                        acdb_device_table[snd_device] = 51;
+                    } else if (my_data->voip_app_type == VOIP_APP_TYPE_FACEBOOK) {
+                        snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                        acdb_device_table[snd_device] = 54;
+                    } else if (my_data->voip_app_type == VOIP_APP_TYPE_LINE) {
+                        snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                        acdb_device_table[snd_device] = 56;
+                    } else if (my_data->voip_app_type == VOIP_APP_TYPE_5GNR) {
+                        snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                        acdb_device_table[snd_device] = 58;
+                    } else {
+                        snd_device = SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS;
+                        acdb_device_table[snd_device] = 117;
+                    }*/
+                }
             }
             adev->acdb_settings |= DMIC_FLAG;
         } else {
             if (in != NULL && in->enable_aec && in->enable_ns) {
-                snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                //snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                ALOGD("%s:plt voipcall SND_DEVICE_IN_SPEAKER_MIC_AEC_NS my_data->voip_app_type: %d", __func__, my_data->voip_app_type);
+                if (my_data->voip_app_type == VOIP_APP_TYPE_WHATSAPP) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_ZOOM) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 1144;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_TEAMS) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_SKYPE) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_LINE) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_FACEBOOK) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_TELEGRAM) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_SIGNAL) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                } else if (my_data->voip_app_type == VOIP_APP_TYPE_MEET) {
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 1145;
+                } else {//VOIP_APP_TYPE_WECHAT
+                    snd_device =  SND_DEVICE_IN_SPEAKER_MIC_AEC_NS;
+                    acdb_device_table[snd_device] = 114;
+                }
             } else {
                 snd_device =  SND_DEVICE_IN_SPEAKER_MIC_NS;
             }
@@ -7163,10 +7297,42 @@ static snd_device_t get_snd_device_for_voice_comm_ecns_enabled(struct platform_d
             adev->acdb_settings |= TMIC_FLAG;
         } else if ((my_data->fluence_type & FLUENCE_DUAL_MIC) &&
             (my_data->source_mic_type & SOURCE_DUAL_MIC)) {
-            snd_device = my_data->fluence_sb_enabled ?
-                             SND_DEVICE_IN_HANDSET_DMIC_AEC_NS_SB
-                             : SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+            //snd_device = my_data->fluence_sb_enabled ?
+            //                 SND_DEVICE_IN_HANDSET_DMIC_AEC_NS_SB
+            //                 : SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
             adev->acdb_settings |= DMIC_FLAG;
+            ALOGD("%s:plt voipcall SND_DEVICE_IN_HANDSET_DMIC_AEC_NS my_data->voip_app_type: %d", __func__, my_data->voip_app_type);
+            if (my_data->voip_app_type == VOIP_APP_TYPE_WHATSAPP) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_ZOOM) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 1111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_TEAMS) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_SKYPE) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_LINE) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_FACEBOOK) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_TELEGRAM) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_SIGNAL) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            } else if (my_data->voip_app_type == VOIP_APP_TYPE_MEET) {
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 1112;
+            } else {//VOIP_APP_TYPE_WECHAT
+                snd_device = SND_DEVICE_IN_HANDSET_DMIC_AEC_NS;
+                acdb_device_table[snd_device] = 111;
+            }
         } else
             snd_device = my_data->fluence_sb_enabled ?
                              SND_DEVICE_IN_HANDSET_MIC_SB
@@ -8686,6 +8852,7 @@ int platform_set_parameters(void *platform, struct str_parms *parms)
     struct listnode *node;
     struct meta_key_list *key_info;
     int key = 0;
+    int val = 0;
 
     if(kv_pairs == NULL) {
         ret = -ENOMEM;
@@ -8702,6 +8869,13 @@ int platform_set_parameters(void *platform, struct str_parms *parms)
         ALOGE("[%s] failed to allocate memory",__func__);
         goto done;
     }
+
+    err = str_parms_get_int(parms, AUDIO_PARAMETER_KEY_VOIP_APP_TYPE, &val);
+    if (err >= 0) {
+        my_data->voip_app_type = val;
+        ALOGD("%s:plt voipcall  my_data->voip_app_type: %d", __func__, my_data->voip_app_type);
+    }
+
     err = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_SLOWTALK, value, len);
     if (err >= 0) {
         bool state = false;
@@ -9129,6 +9303,13 @@ void platform_get_parameters(void *platform,
     char *kv_pairs = NULL;
     char propValue[PROPERTY_VALUE_MAX]={0};
     bool prop_playback_enabled = false;
+
+    ret = str_parms_get_str(query, AUDIO_PARAMETER_KEY_VOIP_APP_TYPE,
+                            value, sizeof(value));
+    if (ret >= 0) {
+        str_parms_add_int(reply, AUDIO_PARAMETER_KEY_VOIP_APP_TYPE,
+                          my_data->voip_app_type);
+    }
 
     ret = str_parms_get_str(query, AUDIO_PARAMETER_KEY_SLOWTALK,
                             value, sizeof(value));
