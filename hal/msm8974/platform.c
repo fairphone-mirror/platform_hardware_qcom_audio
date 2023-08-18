@@ -6643,7 +6643,7 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                             acdb_device_table[snd_device] = 15;
                         } else if (my_data->voip_app_type == VOIP_APP_TYPE_ZOOM) {
                             snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
-                            acdb_device_table[snd_device] = 15;
+                            acdb_device_table[snd_device] = 1511;
                         } else if (my_data->voip_app_type == VOIP_APP_TYPE_TEAMS) {
                             snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
                             acdb_device_table[snd_device] = 15;
@@ -6664,7 +6664,7 @@ snd_device_t platform_get_output_snd_device(void *platform, struct stream_out *o
                             acdb_device_table[snd_device] = 15;
                         } else if (my_data->voip_app_type == VOIP_APP_TYPE_MEET) {
                             snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
-                            acdb_device_table[snd_device] = 15;
+                            acdb_device_table[snd_device] = 1511;
                         } else {//VOIP_APP_TYPE_WECHAT
                             snd_device = SND_DEVICE_OUT_VOICE_SPEAKER_STEREO;
                             acdb_device_table[snd_device] = 15;
