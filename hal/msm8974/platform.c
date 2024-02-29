@@ -897,6 +897,9 @@ static const char * const device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_IN_SPEAKER_MIC2] = "speaker-mic2",
     [SND_DEVICE_IN_SPEAKER_MIC3] = "speaker-mic3",
     [SND_DEVICE_IN_HANDSET_GENERIC_6MIC_AND_SPEAKER_MIC2] = "handset-6mic-and-speaker-mic2",
+    [SND_DEVICE_IN_MAIN_MIC] = "main-mic",
+    [SND_DEVICE_IN_SUB_MIC] = "sub-mic",
+    [SND_DEVICE_IN_THIRD_MIC] = "third-mic",
 };
 
 // Platform specific backend bit width table
@@ -1210,6 +1213,9 @@ static int acdb_device_table[SND_DEVICE_MAX] = {
     [SND_DEVICE_IN_SYNTH_MIC] = 11,
     [SND_DEVICE_IN_SPEAKER_MIC2] = 11,
     [SND_DEVICE_IN_SPEAKER_MIC3] = 11,
+    [SND_DEVICE_IN_MAIN_MIC] = 4,
+    [SND_DEVICE_IN_SUB_MIC] = 11,
+    [SND_DEVICE_IN_THIRD_MIC] = 33,
 };
 
 struct name_to_index {
@@ -1491,6 +1497,9 @@ static struct name_to_index snd_device_name_index[SND_DEVICE_MAX] = {
     {TO_NAME_INDEX(SND_DEVICE_IN_SPEAKER_MIC2)},
     {TO_NAME_INDEX(SND_DEVICE_IN_SPEAKER_MIC3)},
     {TO_NAME_INDEX(SND_DEVICE_IN_HANDSET_GENERIC_6MIC_AND_SPEAKER_MIC2)},
+    {TO_NAME_INDEX(SND_DEVICE_IN_MAIN_MIC)},
+    {TO_NAME_INDEX(SND_DEVICE_IN_SUB_MIC)},
+    {TO_NAME_INDEX(SND_DEVICE_IN_THIRD_MIC)},
 };
 
 static char * backend_tag_table[SND_DEVICE_MAX] = {0};
@@ -2833,6 +2842,9 @@ static void set_platform_defaults(struct platform_data * my_data)
     hw_interface_table[SND_DEVICE_IN_ECHO_REFERENCE] = strdup("SEC_TDM_TX_0");
     hw_interface_table[SND_DEVICE_IN_SPEAKER_MIC2] = strdup("QUAT_TDM_TX_0");
     hw_interface_table[SND_DEVICE_IN_SPEAKER_MIC3] = strdup("SEN_TDM_TX_0");
+    hw_interface_table[SND_DEVICE_IN_MAIN_MIC] = strdup("TX_CDC_DMA_TX_3");
+    hw_interface_table[SND_DEVICE_IN_SUB_MIC] = strdup("TX_CDC_DMA_TX_3");
+    hw_interface_table[SND_DEVICE_IN_THIRD_MIC] = strdup("TX_CDC_DMA_TX_3");
     my_data->max_mic_count = PLATFORM_DEFAULT_MIC_COUNT;
 
      /*remove ALAC & APE from DSP decoder list based on software decoder availability*/
@@ -7971,6 +7983,13 @@ snd_device_t platform_get_input_snd_device(void *platform,
                 snd_device = my_data->fluence_sb_enabled ? SND_DEVICE_IN_HANDSET_MIC_SB
                                  : (my_data->fluence_nn_enabled? SND_DEVICE_IN_HANDSET_MIC_NN
                                  : SND_DEVICE_IN_HANDSET_MIC);
+            if (audio_extn_get_select_mic_parameters(adev) == SELECT_MAIN_MIC)
+                snd_device = SND_DEVICE_IN_MAIN_MIC;
+            else if (audio_extn_get_select_mic_parameters(adev) == SELECT_SUB_MIC)
+                snd_device = SND_DEVICE_IN_SUB_MIC;
+            else if (audio_extn_get_select_mic_parameters(adev) == SELECT_THIRD_MIC)
+                snd_device = SND_DEVICE_IN_THIRD_MIC;
+            ALOGI("%s:%d : in_snd_device(%s)", __func__, __LINE__, device_table[snd_device]);
         } else if (compare_device_type(&in_devices, AUDIO_DEVICE_IN_BACK_MIC)) {
             if ((my_data->source_mic_type & SOURCE_DUAL_MIC) &&
                     channel_count == 2)
