@@ -244,6 +244,23 @@ void audio_extn_get_parameters(const struct audio_device *adev,
                                struct str_parms *query,
                                struct str_parms *reply);
 
+enum {
+    SELECT_MIC_NONE,
+    SELECT_MAIN_MIC,
+    SELECT_SUB_MIC,
+    SELECT_THIRD_MIC,
+};
+
+#define AUDIO_PARAMETER_SELECT_MIC  "select_mic"
+#define AUDIO_PARAMETER_MAIN_MIC    "main"
+#define AUDIO_PARAMETER_SUB_MIC     "sub"
+#define AUDIO_PARAMETER_THIRD_MIC     "third"
+#define AUDIO_PARAMETER_NONE_MIC    "none"
+
+void audio_extn_set_select_mic_parameters(struct audio_device *adev,
+                               struct str_parms *parms);
+int audio_extn_get_select_mic_parameters(const struct audio_device *adev);
+
 
 bool audio_extn_get_anc_enabled(void);
 bool audio_extn_should_use_fb_anc(void);

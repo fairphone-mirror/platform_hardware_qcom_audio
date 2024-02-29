@@ -214,6 +214,7 @@ struct audio_extn_module {
     bool bcl_enabled;
     bool hifi_audio_enabled;
     bool ras_enabled;
+    uint32_t select_mic;
     struct aptx_dec_bt_addr addr;
     struct audio_device *adev;
 };
@@ -6866,6 +6867,7 @@ void audio_extn_set_parameters(struct audio_device *adev,
    audio_extn_ext_hw_plugin_set_parameters(adev->ext_hw_plugin, parms);
    audio_extn_icc_set_parameters(adev, parms);
    audio_extn_synth_set_parameters(adev, parms);
+   audio_extn_set_select_mic_parameters(adev, parms);
 }
 
 void audio_extn_get_parameters(const struct audio_device *adev,
@@ -6886,6 +6888,7 @@ void audio_extn_get_parameters(const struct audio_device *adev,
     if (adev->offload_effects_get_parameters != NULL)
         adev->offload_effects_get_parameters(query, reply);
     audio_extn_ext_hw_plugin_get_parameters(adev->ext_hw_plugin, query, reply);
+    audio_extn_get_select_mic_parameters(adev);
 
     kv_pairs = str_parms_to_str(reply);
     ALOGD_IF(kv_pairs != NULL, "%s: returns %s", __func__, kv_pairs);
@@ -6916,4 +6919,33 @@ int audio_ext_get_presentation_position(struct stream_out *out,
            pos_param->timestamp.tv_sec*1000000000LL + pos_param->timestamp.tv_nsec);
 
     return ret;
+}
+
+void audio_extn_set_select_mic_parameters(struct audio_device *adev __unused,
+                               struct str_parms *parms)
+{
+    int ret = 0;
+    char value[32]={0};
+
+    ret = str_parms_get_str(parms, AUDIO_PARAMETER_SELECT_MIC, value,
+                            sizeof(value));
+    if (ret >= 0) {
+        if (!strncmp(AUDIO_PARAMETER_MAIN_MIC, value, sizeof(AUDIO_PARAMETER_MAIN_MIC)))
+            aextnmod.select_mic = SELECT_MAIN_MIC;
+        else if (!strncmp(AUDIO_PARAMETER_SUB_MIC, value, sizeof(AUDIO_PARAMETER_SUB_MIC)))
+            aextnmod.select_mic = SELECT_SUB_MIC;
+        else if (!strncmp(AUDIO_PARAMETER_THIRD_MIC, value, sizeof(AUDIO_PARAMETER_THIRD_MIC)))
+            aextnmod.select_mic = SELECT_THIRD_MIC;
+        else if (!strncmp(AUDIO_PARAMETER_NONE_MIC, value, sizeof(AUDIO_PARAMETER_NONE_MIC)))
+            aextnmod.select_mic = SELECT_MIC_NONE;
+
+        ALOGD("%s: Setting select mic: %s", __func__, value);
+    }
+}
+
+int audio_extn_get_select_mic_parameters(const struct audio_device *adev __unused)
+{
+    ALOGD("%s: Select mic is %d", __func__, aextnmod.select_mic);
+
+    return aextnmod.select_mic;
 }
