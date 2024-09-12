@@ -155,6 +155,9 @@
         <device name="SND_DEVICE_IN_VOICE_REC_DMIC_STEREO" acdb_id="202"/>
         <device name="SND_DEVICE_OUT_VOICE_HANDSET_TMUS" acdb_id="7"/>
         <device name="SND_DEVICE_IN_BT_A2DP" acdb_id="201"/>
+        <device name="SND_DEVICE_IN_MAIN_MIC" acdb_id="300"/>
+        <device name="SND_DEVICE_IN_SUB_MIC" acdb_id="300"/>
+        <device name="SND_DEVICE_IN_THIRD_MIC" acdb_id="300"/>
     </acdb_ids>
     <backend_names>
         <device name="SND_DEVICE_OUT_HEADPHONES" backend="headphones" interface="RX_CDC_DMA_RX_0"/>
