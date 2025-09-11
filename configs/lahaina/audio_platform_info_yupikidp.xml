@@ -158,6 +158,7 @@
         <device name="SND_DEVICE_IN_MAIN_MIC" acdb_id="300"/>
         <device name="SND_DEVICE_IN_SUB_MIC" acdb_id="300"/>
         <device name="SND_DEVICE_IN_THIRD_MIC" acdb_id="300"/>
+        <device name="SND_DEVICE_IN_SPEAKER_MIC" acdb_id="80"/>
     </acdb_ids>
     <backend_names>
         <device name="SND_DEVICE_OUT_HEADPHONES" backend="headphones" interface="RX_CDC_DMA_RX_0"/>
